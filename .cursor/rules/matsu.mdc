@@ -1,0 +1,30 @@
+---
+description: Matsu — contexto, domínio, convenções e design (fase 1)
+alwaysApply: true
+---
+
+# Matsu
+
+Plataforma de locação por temporada + operação (Matsu). Leia `context.md` (índice mestre) antes de implementar. Detalhe: `docs/fluxos-estados-telas.md`, `docs/regras-negocio.md`, `docs/decisoes-cliente.md`, `docs/entendimento-negocio-matsu.md`.
+
+## Domínio
+
+- Papéis: `admin`, `owner`, `guest`, `ops`. RBAC em rotas e mutações.
+- Reserva confirmada afeta calendário, financeiro (comissão/repasse) e agenda operacional.
+- Não assumir regras em aberto do cliente (gateway, %, cancelamento) — usar config ou perguntar.
+
+## Código
+
+- Identificadores em inglês; UI em PT-BR.
+- Negócio em `features/*`; dinheiro em centavos ou decimal explícito.
+- Pagamentos via adapter, não gateway acoplado no domínio.
+- Seguir `.rules` (pastas, commits, segurança).
+
+## UI
+
+- `docs/design-system.md` — só padrões fase 1; sem paleta/logo definitivos até publicados lá.
+- Admin/owner: sidebar desktop; ops: mobile-first; hóspede: marketplace com busca/datas no topo.
+
+## Escopo
+
+- Respeitar "Fora de escopo v1" em `context.md` salvo pedido explícito.
