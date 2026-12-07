@@ -1,48 +1,45 @@
 # Fontes de contexto do projeto
 
-Registro de onde veio cada camada de documentação e como incorporar material novo **do cliente Matsu**.
+## Fontes incorporadas
 
-## Fontes já incorporadas
-
-| Fonte | Conteúdo | Refletido em |
-|-------|----------|--------------|
-| Demanda cliente (Sprints + §1–12) | Escopo oficial Matsu | [demanda-cliente-original.md](demanda-cliente-original.md), [sprints-mapeamento.md](sprints-mapeamento.md) |
-| Briefing / análise funcional | Negócio, perfis, módulos, fluxos | [entendimento-negocio-matsu.md](entendimento-negocio-matsu.md), [context.md](../context.md) |
-| Sessão Cursor | context, .rules, design system fase 1 | Raiz do repositório |
-| Referência mercado | [stellastays.com](https://stellastays.com) | entendimento, context |
-
-### ChatGPT share (só o trecho Matsu)
-
-```
-URL de referência: https://chatgpt.com/share/6b12f0ba-8da8-83ea-bfd5-386d8bb23a1a
-Data de transcrição da demanda Matsu: 2026-12-04
-```
-
-A conversa no link **também contém outro produto** (fora de escopo). **Não versionamos** o export bruto neste repo — apenas o texto Matsu em `demanda-cliente-original.md`.
-
-## A incorporar (somente Matsu)
-
-| Fonte | Como enviar | Destino |
-|-------|-------------|---------|
-| PDF / DOCX / e-mail do cliente | Arquivo em `docs/import/` | Atualizar demanda, decisoes, fluxos |
-| Recorte ChatGPT **só Matsu** | `docs/import/matsu-*.md` | Mesmo processo |
-| Figma / brand | Link ou anexo | design-system fase 2+ |
-
-**Não colocar** neste repo exports de conversas ou docs de outros produtos.
+| Fonte | Conteúdo | Documento |
+|-------|----------|-----------|
+| **Reunião 07/12/2026** | Modelo Matsu, H&S, 20%, MP, concierge | [reuniao-2026-12-07.md](reuniao-2026-12-07.md), [import/reuniao-2026-12-07-transcricao.txt](import/reuniao-2026-12-07-transcricao.txt) |
+| Demanda escrita (Sprints) | Escopo original | [demanda-cliente-original.md](demanda-cliente-original.md) |
+| Análise funcional | Módulos e perfis | [entendimento-negocio-matsu.md](entendimento-negocio-matsu.md) |
+| Scaffold 04/12 | [relatorio-2026-12-04.md](relatorio-2026-12-04.md) | |
 
 ## Hierarquia de leitura (agentes)
 
+### Monorepo / negócio
+
 1. [context.md](../context.md)  
-2. [demanda-cliente-original.md](demanda-cliente-original.md)  
-3. [entendimento-negocio-matsu.md](entendimento-negocio-matsu.md)  
+2. [reuniao-2026-12-07.md](reuniao-2026-12-07.md) + [decisoes-cliente.md](decisoes-cliente.md)  
+3. [regras-negocio.md](regras-negocio.md)  
 4. [fluxos-estados-telas.md](fluxos-estados-telas.md)  
-5. [regras-negocio.md](regras-negocio.md)  
-6. [eventos-notificacoes-integracoes.md](eventos-notificacoes-integracoes.md)  
-7. [decisoes-cliente.md](decisoes-cliente.md)  
-8. [glossario.md](glossario.md)  
+5. [arquitetura.md](arquitetura.md)  
+6. [demanda-cliente-original.md](demanda-cliente-original.md)  
+7. [entendimento-negocio-matsu.md](entendimento-negocio-matsu.md)  
+
+### Por app (quando o agente está perdido)
+
+| App | Entrada |
+|-----|---------|
+| Web | [apps/web/context.md](../apps/web/context.md) · [apps/web/.rules](../apps/web/.rules) |
+| Mobile | [apps/mobile/context.md](../apps/mobile/context.md) · [apps/mobile/.rules](../apps/mobile/.rules) |
+| API | [services/api/context.md](../services/api/context.md) · [services/api/.rules](../services/api/.rules) |
+| Design | [design-system-agentes.md](design-system-agentes.md) · [design-system.md](design-system.md) |
+| Spec Auth fundação | [specs/2026-12-07-fundacao-auth.md](specs/2026-12-07-fundacao-auth.md) |
+
+Regras comuns do git/monorepo: [../.rules](../.rules).
+
+## Import (`docs/import/`)
+
+Somente material **Matsu**: transcrições de reunião, PDFs, brand kit. Não versionar outros produtos.
 
 ## Manutenção
 
-- Decisão fechada → `decisoes-cliente.md` (+ `context.md` se mudar escopo).  
-- Tela/fluxo novo → `fluxos-estados-telas.md`.  
-- Evitar duplicar narrativa longa: entendimento = texto; context = índice; demanda-cliente = escopo literal do cliente.
+- Decisão de **negócio** → `decisoes-cliente.md` + `context.md` (raiz).  
+- Decisão só **web** ou só **mobile** → também uma linha no `context.md` do app + `decisoes-cliente.md` se afetar produto.  
+- Regras de negócio → `regras-negocio.md`.  
+- Convenções de código → `.rules` do app correspondente.

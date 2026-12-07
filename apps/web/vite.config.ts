@@ -13,6 +13,7 @@ export default defineConfig({
   resolve: {
     alias: {
       '@': path.resolve(rootDir, './src'),
+      '@matsu/shared': path.resolve(repoRoot, 'packages/shared/src/index.ts'),
     },
   },
 })

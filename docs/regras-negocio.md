@@ -1,6 +1,6 @@
 # Regras de negócio (rascunho)
 
-Regras **confirmadas** pelo cliente ficam também em [decisoes-cliente.md](decisoes-cliente.md). O que está marcado **TBD** ou **CONFIG** não deve ser hardcoded como definitivo.
+Fonte recente: [reuniao-2026-12-07.md](reuniao-2026-12-07.md). Regras **confirmadas** em [decisoes-cliente.md](decisoes-cliente.md). **TBD** / **CONFIG** não hardcode definitivo.
 
 ---
 
@@ -9,9 +9,11 @@ Regras **confirmadas** pelo cliente ficam também em [decisoes-cliente.md](decis
 | Regra | Detalhe | Status |
 |-------|---------|--------|
 | PROP-01 | Um imóvel pertence a exatamente um `OwnerProfile` | Confirmado (modelo) |
-| PROP-02 | Admin Matsu pode criar/editar qualquer imóvel | Confirmado (briefing) |
-| PROP-03 | Imóvel no catálogo só se `status = published` (e política D01/D02) | CONFIG |
-| PROP-04 | Campos obrigatórios para publicar: nome, endereço, capacidade, diária, ao menos 1 foto | Proposta eng. |
+| PROP-02 | Admin Matsu pode criar/editar imóveis do condomínio / carteira curada | Confirmado |
+| PROP-03 | Catálogo só após publicação/aprovação (D01 curado, D02 TBD) | CONFIG |
+| PROP-04 | Publicar exige: mobiliado, **fotos** do estado real (não vazio), endereço, capacidade, diária | Confirmado 07/12 |
+| PROP-07 | Unidades **H&S (Habitação Social)** identificáveis (`hsEligible`) — diferencial comercial | Confirmado 07/12 |
+| PROP-08 | Vínculo a **condomínio** / empreendimento (construtores parceiros) | Confirmado 07/12 |
 | PROP-05 | Horários check-in/out default por imóvel; exibidos ao hóspede | Confirmado (briefing) |
 | PROP-06 | Regras de utilização texto longo; aceite na reserva (checkbox) | Proposta eng. |
 
@@ -40,8 +42,8 @@ subtotal = sum(nightly_rate for each night in stay)
 fees = sum(applicable fees: cleaning, service, etc.)
 discounts = coupons or admin adjustments
 total_guest = subtotal + fees - discounts
-commission_matsu = f(total_guest, rate from D05)  // TBD: sobre bruto ou líquido taxas
-owner_net = total_guest - commission_matsu - guest_facing_fees_retained_by_platform (TBD)
+commission_platform = total_guest * 0.20  // default D05 ~20%; CONFIG bps
+owner_net = total_guest - commission_platform  // antes de taxas MP se repassadas
 ```
 
 | Regra | Detalhe | Status |
@@ -58,7 +60,9 @@ owner_net = total_guest - commission_matsu - guest_facing_fees_retained_by_platf
 
 | Regra | Detalhe | Status |
 |-------|---------|--------|
-| RSV-01 | Hóspede identificado (conta ou convidado D18) | TBD |
+| RSV-01 | Reserva **somente** pela plataforma; hóspede identificado (conta) | Confirmado D18 |
+| RSV-07 | Período visível no calendário (ex. 3 diárias contíguas) | Confirmado 07/12 |
+| RSV-08 | No checkout, disparar sinal operacional de limpeza (turnover) | Confirmado 07/12 |
 | RSV-02 | Confirmação automática vs aprovação | D03 |
 | RSV-03 | Alteração de datas só se disponível + recálculo | Confirmado (módulo) |
 | RSV-04 | Cancelamento conforme política D07 | TBD |
@@ -73,11 +77,12 @@ owner_net = total_guest - commission_matsu - guest_facing_fees_retained_by_platf
 |-------|---------|--------|
 | PAY-01 | Registrar pagamento vinculado à `Reservation` | Confirmado |
 | PAY-02 | Ledger imutável (estorno = novo lançamento, não apagar) | Proposta eng. |
-| PAY-03 | Comissão Matsu calculada no momento da captura | Confirmado (intent) |
-| PAY-04 | Split automático no gateway quando disponível | Meta longo prazo |
-| PAY-05 | Extrato owner: bruto, taxas, comissão, líquido, data repasse, status | Confirmado (briefing) |
-| PAY-06 | Momento do repasse | D06 |
-| PAY-07 | v1 permite marcar repasse manual pelo admin | Proposta MVP |
+| PAY-03 | Comissão **~20%** Matsu na captura | Confirmado D05 |
+| PAY-04 | Gateway **Mercado Pago**; split/conta mestre → PJ admin + owner | Confirmado D04/D06 |
+| PAY-05 | Extrato owner: bruto, comissão, líquido, status | Confirmado |
+| PAY-06 | Owner **deve** cadastrar conta para repasse | Confirmado D23 |
+| PAY-07 | Condoconta/MyCond: operação condomínio, **não** checkout hóspede v1 | Confirmado D24 |
+| PAY-08 | Implementar webhooks MP idempotentes | Engenharia |
 
 ---
 
@@ -90,7 +95,7 @@ owner_net = total_guest - commission_matsu - guest_facing_fees_retained_by_platf
 | CIO-03 | Fotos e condições iniciais | Confirmado |
 | CIO-04 | Check-out atualiza para `checked_out` e dispara limpeza | Confirmado (fluxo) |
 | CIO-05 | Comparar estado check-in vs check-out | Confirmado |
-| CIO-06 | Inventário obrigatório | D11 |
+| CIO-06 | Checklist/vistoria operacional (mobiliado) | Confirmado D11 |
 
 ---
 
@@ -100,8 +105,10 @@ owner_net = total_guest - commission_matsu - guest_facing_fees_retained_by_platf
 |-------|---------|--------|
 | CLN-01 | Serviço vinculado a `reservation_id` e `property_id` | Confirmado |
 | CLN-02 | Tem valor, data, horário | Confirmado (briefing) |
-| CLN-03 | Owner pode solicitar; Matsu agenda e atribui ops | Confirmado |
-| CLN-04 | Conclusão pode ser pré-requisito para próxima reserva CONFIG | Proposta |
+| CLN-03 | Matsu agenda; **funcionárias internas** (`ops`) — D09 | Confirmado |
+| CLN-04 | Escopo: arrumar cama, **lavar louça**, preparar para próximo hóspede | Confirmado 07/12 |
+| CLN-05 | Dashboard alerta: checkout hoje + próximo check-in; exigir janela de turnover | Confirmado 07/12 |
+| CLN-06 | Bloquear/agendar próxima reserva se limpeza não concluída | CONFIG |
 
 ---
 
@@ -144,9 +151,10 @@ Usar quando precisar implementar sem bloqueio:
 
 | Tema | Default CONFIG |
 |------|----------------|
-| Onboarding owner | Cadastro com revisão admin antes de publicar (D01/D02) |
-| Reserva | `pending_payment` → `confirmed` ao pagar (sem aprovação manual) |
-| Repasse v1 | Ledger calculado; repasse manual marcado por admin |
+| Onboarding owner | Carteira curada + revisão admin (D01) |
+| Reserva | `pending_payment` → `confirmed` ao pagar MP |
+| Comissão | 20% plataforma (`PLATFORM_COMMISSION_BPS=2000`) |
+| Repasse | Split MP quando credenciais prontas; senão ledger + fila manual |
 | Notificação v1 | In-app + e-mail transacional (se SMTP configurado) |
 | Chaves / porteiro | Papel `ops` |
 

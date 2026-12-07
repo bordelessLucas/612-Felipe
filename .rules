@@ -1,8 +1,18 @@
-# Regras do repositório — Matsu (612-Felipe)
+# Regras do repositório — Matsu (612-Felipe) · monorepo
 
-Complementos: [context.md](context.md) (índice mestre) · [docs/fluxos-estados-telas.md](docs/fluxos-estados-telas.md) · [docs/regras-negocio.md](docs/regras-negocio.md) · [docs/decisoes-cliente.md](docs/decisoes-cliente.md) · [docs/entendimento-negocio-matsu.md](docs/entendimento-negocio-matsu.md) · [docs/design-system.md](docs/design-system.md)
+**Índice de negócio:** [context.md](context.md) · Cursor: [.cursor/rules/matsu.mdc](.cursor/rules/matsu.mdc)
 
-Cursor também carrega [.cursor/rules/matsu.mdc](.cursor/rules/matsu.mdc).
+## Regras por app (leia a pasta em que você está)
+
+| Pasta | Contexto agente | Convenções |
+|-------|-----------------|------------|
+| `apps/web/` | [apps/web/context.md](apps/web/context.md) | [apps/web/.rules](apps/web/.rules) |
+| `apps/mobile/` | [apps/mobile/context.md](apps/mobile/context.md) | [apps/mobile/.rules](apps/mobile/.rules) |
+| `services/api/` | [services/api/context.md](services/api/context.md) | [services/api/.rules](services/api/.rules) |
+
+No **MVP** os três vivem no mesmo git; ao **separar repos**, cada um leva seu `context.md` + `.rules` (este arquivo na raiz vira só metadados do backend ou some do repo web/mobile).
+
+Docs compartilhados: [docs/fluxos-estados-telas.md](docs/fluxos-estados-telas.md) · [docs/regras-negocio.md](docs/regras-negocio.md) · [docs/decisoes-cliente.md](docs/decisoes-cliente.md) · [docs/entendimento-negocio-matsu.md](docs/entendimento-negocio-matsu.md) · [docs/design-system.md](docs/design-system.md) · [docs/arquitetura.md](docs/arquitetura.md)
 
 ---
 
@@ -14,34 +24,38 @@ Cursor também carrega [.cursor/rules/matsu.mdc](.cursor/rules/matsu.mdc).
 
 ---
 
-## Estrutura de pastas (alvo)
+## Estrutura de pastas (MVP monorepo → 3 repos)
 
-Ajustar quando o scaffold existir; não criar pastas vazias sem necessidade.
+Detalhe: [docs/arquitetura.md](docs/arquitetura.md).
 
 ```
 /
   context.md
   .rules
   docs/
-  apps/                 # aplicação(ões) web
-    web/                # app principal responsivo (sugestão)
-  packages/             # código compartilhado (opcional)
-    shared/             # tipos, validações, constantes de domínio
-    ui/                 # componentes (quando o design system tiver biblioteca)
+  apps/
+    web/                # Vite — painel gerencial (/painel) + landing
+    mobile/             # Expo — guest + ops (onboarding, auth)
+  services/
+    api/                # Firebase Functions — MP, webhooks, Admin SDK
+  packages/
+    shared/             # @matsu/shared — domínio sem UI
+  firebase/             # firestore.rules, indexes (banco único MVP)
 ```
 
-Dentro do app (exemplo):
+Migração futura: `web` → repo `matsu-web`; `mobile` → `matsu-mobile`; `api` + `shared` + `firebase/` → `matsu-backend`.
+
+Dentro de cada app (`web`, depois `mobile`):
 
 ```
 src/
-  app/ ou pages/        # rotas
-  features/             # por domínio: auth, properties, reservations, payments, ops, admin
-  components/           # UI genérica (sem regra de negócio)
-  lib/                  # clients, db, utils
-  server/               # se API no mesmo repo
+  pages/ ou app/        # rotas
+  features/             # auth, properties, reservations, payments, ops, admin
+  components/           # UI genérica
+  lib/                  # firebase client, api client
 ```
 
-Regra: **lógica de negócio** em `features/*`, não em componentes de página.
+Regra: **lógica de negócio** em `features/*`; **pagamento e segredos** só em `services/api`.
 
 ---
 

@@ -1,0 +1,131 @@
+(Transcrito por TurboScribe. Atualize para Ilimitado para remover esta mensagem.)
+
+Putz Fala, Trimbalinha, como é que tá, meu querido, ô? Ah, só na boa, né, rei? Tu tá me ouvindo aí, cê é, né, rei? Tô. Peraí, deixa eu só mastigar a malcriada aqui. Dá três mastigadinhas na malcriada.
+
+Ah, vou acertar aí. Fala, malcriado, ô, como é que tá, Filipe Bonavite? Fala, Filipe, como é que tá, meu amigo, tudo certo? Como, como vai? Como é que tá, meu querido, tudo certo? Trabalho demais aqui, mas tá indo bem. Correria aí? Que tal? Ah, tranquilo.
+
+Show de bola. E aí, como são as coisas? Vão encerrar quando? Opa. Vai parar quando o... O recesso aqui? É dia 24 aqui.
+
+É? Mas aí, não parou nada. Dia 24 é o Natal. É, é, é só dia 24 aqui.
+
+Aqui o negócio é... Aqui tem que trabalhar. Opa, como é que tá, meu amigo, tudo certo? Eu queria que os meus colaboradores ouvissem você falando. Que dia que é o recesso aí, Filipe? 17.
+
+17. Trabalho no 18 e já era. Bacana, show de bola.
+
+Não, tranquilo. Então o Filipe está me apresentando, tá? Eu sou o Arthur, vou ficar responsável pelo atendimento aqui no teu projeto. Todas as eventuais dúvidas que tu tiver.
+
+Toda essa parte de cliente aqui, relacionamento com cliente é comigo, tá? E esse é o Lourenço, é o desenvolvedor alocado pro teu projeto. Perfeito? Então ele vai te fazer algumas perguntas ali, já pra entender mais a fundo sobre o teu projeto. Enfim, todas as dúvidas que tu tiver, pode falar ali, interromper, enfim, é isso, tá? Tá bom.
+
+Deixa eu iniciar contando o porquê que surgiu isso, tá? Hoje nós somos uma administradora de condomínios. E existem dois construtores nossos que estão fazendo um condomínio inteiro de shot day, que é o Airbnb. Ou seja, é um condomínio no qual os apartamentos não vai ser pra uma moradia.
+
+Vai ser pro investidor comprar e fazer o Airbnb. Ou seja, ele vai colocar, é um condomínio que nasce pra proposta de locação por temporada. A pessoa vai no médico, ela vai lá e contrata três dias.
+
+A pessoa vai fazer uma prova na faculdade, ela não quer perder com deslocamento, ela aluga um dia, entendeu? Isso são os que chamamos de shot days. Isso aqui em São Paulo é uma coisa que gera muita polêmica. Faz alguns meses que a maior plataforma que tem, que chama Airbnb, vocês devem conhecer, ela descredenciou todos os apartamentos que não sejam H&S.
+
+O que é H&S? É Habitação Social. Todos os apartamentos mais baratos, mesmo que estejam em pontos estratégicos, como uma faculdade, um metrô. Ela falou que ela não quer no aplicativo dela.
+
+Por quê? Porque existe uma briga entre os outros condôminos. Então ela falou, ó, tô descredenciando. Só que esses construtores, eles utilizam verba federal para fazer os apartamentos. 
+
+A gente chama a Caixa Econômica Federal, hoje, ela a gente chama de obra gericada. A Caixa paga a obra toda. Desde que uma grande porcentagem desses apartamentos sejam destinados ao social, H&S.
+
+Por quê? Porque a Caixa não está pagando só porque ela gosta do construtor. Ela paga desde que o construtor esteja uma empresa toda regulada, porque ela quer diminuir o déficit habitacional que São Paulo tem. Então, como tem muitas pessoas que não tem suas próprias moradias, ela faz isso.
+
+Como o Airbnb descredenciou, surgiu aí um filão de mercado muito grande para quem tiver um aplicativo igual deles, que aceite a H&S, que é o nosso caso. Então, eu quero um aplicativo de reserva que esteja integrado a comissão retida na fonte nossa, que nós seremos a administradora, o síndico, a asiladoria e o sistema hoteleiro. E também nós vamos entregar a chave, nós vamos fazer a limpeza do quarto, nós faremos tudo. 
+
+Precisamos de um valor. Nós teremos o mesmo valor que o Airbnb cobra. Entende? O mesmo valor.
+
+Então, por exemplo, ele vai, ele cobra, eu não lembro agora, vocês têm que dar uma olhada aí, mas eu acho que é 20%. 20% de cada locação tem que ser nosso. O nosso sistema tem que entender isso.
+
+Ele tem que ter um check-in, porque a pessoa vai ter que fazer o cadastro dela. Eu estou falando o dono do apartamento. E também tem que ter uma conexão com os hóspedes.
+
+Os hóspedes que vierem, eles vão ter que obrigatoriamente alugar dentro da nossa plataforma. Não pode alugar se não for dentro da nossa plataforma. Entenderam? Sim.
+
+Então, por exemplo, a hora que o quarto está vago, o quarto, a pessoa aluga por três dias. O sistema tem que mostrar que alugou por três dias. No terceiro dia, o meu sistema tem que me mostrar que eu tenho que mandar uma funcionária lá limpar aquele quarto, arrumar a cama, lavar a louça, entendeu? Porque eu serei como se fosse um gerente de hotel, que a gente chama de concierge.
+
+Alguma dúvida? Eu sei que é meio... Não, não. Pode seguir, tá? Basicamente, o sistema tem que integrar o meu operacional e o meu financeiro. Show de bola. 
+
+Então, Felipe, deixa eu fazer umas perguntas para você entender bem o ramo e as regras de negócio que você está querendo seguir. Agora eu preciso saber um pouco da tua operação que você tem hoje. Você já tem hoje uma base financeira que você queira integrar para dentro desse sistema? Por exemplo, você já tem uma empresa que roda num sistema financeiro que você quer implementar para ir diretamente para isso? Porque você vai ser o intermediador do pagamento, né? Vai ter que rodar todo o dinheiro por ti e depois você repassaria as comissões, o dinheiro de quem efetivamente tem um imóvel, né? Como é que chama mesmo? É o... BNB. 
+
+Isso, essa pessoa. Eu tenho o meu sistema financeiro. Hoje eu uso um sistema próprio de condomínio que é um banco próprio para condomínio, chamado Condoconta.
+
+Eu tenho um sistema chamado MyCond que me ajuda na emissão de boletos, mas eu acredito que a integração com a minha conta bancária deve existir, claro. Só que também, quando o proprietário fizer um cadastro lá, como... uma pessoa que queira colocar o apartamento dele pra locação com a nossa plataforma, esse proprietário tem que vincular a conta dele. Então vão existir dois bancos do sistema.
+
+O meu, que eu vou reter uma parte do valor, ou talvez a gente coloque uma conta só pro Airbnb, uma parte mande pra minha conta pessoa jurídica da administradora, e a diferença mande pro proprietário. Tá, entendi. Sim.
+
+Então eu quero uma coisa assim, vai, o cliente foi lá e pagou. Três dias, 160 reais cada dia. Show.
+
+Quatrocentos e poucos reais. Nesses quatrocentos e poucos reais, a maior parte é do dono do apartamento próprio. Mas eu que tô fazendo a entrega da chave, a limpeza do quarto, e alocando de forma... fazendo as verificações esse hóspede, eu também tenho que receber 20% dessa locação.
+
+Então, o dinheiro caiu numa conta mestra, essa conta vai mandar 20% pra mim, o restante ela automaticamente vai mandar pro proprietário que se cadastrou. Show de bola. Ô Felipe, tu já pensou nome, marca, toda essa questão assim, logo, paleta de flores? É Matsuno, é a mesma marca da administradora. 
+
+E a loja? Se tu consegue enviar, tem os arquivos assim, por exemplo, sem fundo, com fundo? Agora é por Tinder. Toda essa questão ali. Sim. 
+
+A gente tem tudo e depois manda pra você. Show de bola, tá? Então, é só pra ficar uma qualidade melhor, assim, daí já mandar os tamanhos que tiver. Quanto mais material vocês tiverem pra enviar, já é melhor pra gente, tá pessoal? Outra questão que eu queria ver agora.
+
+Esse aplicativo que vocês estão pensando seria realmente um aplicativo pra mexer no celular isso? Porque quando se fala em aplicativo, a gente pensa normalmente em mobile, né? Fora mexer botar na Apple Store, na Google Play. Eu acho que a gente não pode perder oportunidade. Eu acho que tinha que ser tanto no celular como no próprio notebook.
+
+Tu gostaria então de rodar os dois desenvolvimentos simultaneamente? Só pra te explicar, né Felipe? Porque normalmente a gente foca em um desenvolvimento, em uma plataforma e depois a gente migra o sistema completo pra outra. A gente usa um capacitor que consegue traduzir a linguagem, porque a de notebook e celular não conversam entre si. Deve ser desenvolver dois sistemas separados.
+
+O que eu recomendo, pelo que eu entendi, mas daí a gente pode ir conversando. Eu acho que seria interessante a gente começar fazendo um sistema web responsivo. O que seria? Tu consegue mexer pelo navegador no celular e pelo navegador no desktop, no notebook, né? Teria essas duas opções de começo e depois a gente migraria para um aplicativo.
+
+O meu sistema, o que eu vou mexer, é o gerencial, pra mim não precisa nem de aplicativo. Eu gosto de notebook, eu gosto de computador. Agora, o sistema de um hóspede tem que ser aplicativo, senão a gente sai perdendo, entendeu? Tá, show de bola. 
+
+Então tu vai querer desenvolver paralelamente dois sistemas? Isso? O meu eu gosto no notebook, o gerencial. Agora, o que o hóspede vai baixar, tem que ser aplicativo, é mais fácil. Como hoje tem o aplicativo do Airbnb.
+
+O Airbnb é um aplicativo hoje. Sim, não, esses aplicativos assim, mais tempo no mercado, eles têm todas as plataformas, né? Ele é tanto web responsivo como aplicativo. Então, tem toda essa questão, tá.
+
+Então, o teu site, a área gerencial do sistema, não precisa ser web responsivo, então, pode ser só desktop. Só desktop, não tem problema. Tá, show de bola.
+
+Porque, sinceramente, ninguém vai gerenciar alguma coisa pelo celular. Show de bola. Abrir o notebook e gerenciar lá, vai ter uma pessoa contratada só pra fazer esse gerenciamento, caso eu não fique, né, pode ser que seja eu também.
+
+Show de bola. Eu acho que, da minha parte, seria isso. Consegui pegar bastante material aqui de vocês. 
+
+Eu só vou precisar de algumas coisinhas que seriam questões arquiteturais da nossa operação que a gente vai desenvolver agora. Seria aquela questão do pagamento, qual seria o sistema real que a gente vai implementar dentro do sistema, porque tu falou que tem dois já que tu usa hoje. Só que tem que ver se tu acha que vai fazer sentido pra essa tua operação que tu vai fazer agora integrar esses dois sistemas aqui dentro, né? Então, mas o sistema que você vai integrar é apenas o meu financeiro, é a minha conta.
+
+Não, os pagamentos a gente consegue configurar, sim. Isso, é. Os pagamentos. Porque a parte do do quarto que tem que trocar uma cama, tem que lavar uma louça, porque eu falo de lavar louça porque o AirBnB ele também baixou uma norma que o proprietário do apartamento que tem que lavar a louça, não é o hóspede.
+
+E isso irritou muito os proprietários. Então hoje o AirBnB cresceu tanto, é como se fosse a Uber. Ele cresceu tanto, e pensa, faz de conta que a Uber começa a colocar um monte de regras absurdas e não tem ninguém hoje no mercado pra conseguir pegar esse... essas pessoas insatisfeitas.
+
+Então eu quero os insatisfeitos do AirBnB, entendeu? Sim. Porque se eu trouxer os insatisfeitos fora os construtores que eu já tenho, que já estão fazendo condomínio pra isso. Mas vamos pensar que já existe um condomínio que não quer mais usar o AirBnB e queira me contratar. 
+
+O meu comercial chega em uma pessoa como essa. Eu quero... Se eu desenvolvo além das reservas, uma parte operacional de quando o quarto vai ser desocupado, quais são os itens do quarto, o que tem no quarto. Uma vistoria, sabe? É importante fazer uma vistoria antes de tudo. 
+
+Porque, por exemplo, o proprietário vai fazer o cadastro dele na nossa plataforma. Tem que ter um espaço pra ele colocar as fotos, porque nós estamos falando de uma locação com imóveis. Não é uma locação do apartamento vazio.
+
+Então tem ferro de passar. Tudo isso não é meu. Tem que ter o checklist pra nossa funcionária.
+
+É claro que a gente sabe, você vai desenvolver 40% do sistema, você vai deixar um grande ponta de iceberg sem desenvolver, porque a gente vai desenvolvendo aos poucos. É isso. Então a gente vai fazendo. 
+
+Mas é importante que eu tenha no meu sistema operacional, além do receber, eu tenha algo que me sinalize que tal quarto vai precisar pagar, que já tem outro hóspede tal dia pra entrar naquele quarto. Tem que ter uma diferença de um pro outro pra dar tempo de eu ir lá e organizar as coisas. Entende? Sim, sim.
+
+Essa questão aí a gente sempre faz. Um dashboard bem visual. Uma questão que você consiga bater o olho e já ter uma noção do que você tem que tomar de decisão. 
+
+Porque o dashboard sempre tem que ser um apoio de decisão rápido. Então algo que você consiga olhar e consiga tomar uma decisão rapidamente pra tua operação. Esse é o intuito de ter um dashboard, uma visão geral da tua gerência de projeto.
+
+Então, sim, é um projeto que tem bastante como a gente chama, usuários de sistema. Vai ter um usuário que vai ser o hóspede, vai ser o anfitrião, vai ser vocês que vão gerir um condomínio, vai ser outra pessoa que vai gerir um sistema. Então tem vários perfis. 
+
+A gente tem que ir indo na calma, construindo realmente pensando. A gente vai ter outros encontros aqui que eu vou precisar realmente pra gente entender, às vezes, um pouco mais sobre a regra de negócios. Mas é bom eu já ter uma base desenvolvida pra daí sim conseguir mostrar pra vocês aqui e a gente ir conversando eu mostro o sistema como não vai ficando.
+
+Então é uma coisa que eu vou desenvolvendo e quando eu vou desenvolvendo eu consigo já trazer uma melhor clareza aqui pra vocês. Tá, pessoal? Você tá no grupo, Lorenzo? No grupo que a gente criou com a Boardless? Não, não, ele não tá no grupo por conta de regra da empresa aqui, enfim. Mas todo alinhamento que chegar em mim, com certeza, chega nele também, tá? Que eu faço parte dele. 
+
+Tá bom. E a gente pode fazer essas reuniões quando tu preferir, quando tu solicitar mesmo. Falar ali, Arthur, eu tô precisando de um alinhamento ali, não sei se tá ainda na direção certa. 
+
+Eu já marco a reunião, a gente já faz e a gente já segue nesse melhor caminho mesmo. Tá? Isso só. Então, Felipe, o que eu queria te falar. 
+
+Eu tenho umas recomendações de gateway de pagamento pra gente implementar dentro do seu sistema. O que que seria isso? É um repassador, né? Algo que tem como eu configurar lá. Ah, passa pra essa conta X valor e devolve pro usuário Y valor. 
+
+Eu consigo configurar toda essa questão, é um intermediador de pagamentos, tá? Basicamente. Tem dois muito famosos e bem confiáveis que a gente usa aqui que eu não sei se tu já ouviu falar, que é o Asas e o outro é o Stripe, tá? Esses dois são bem consolidados no mercado Eu ouvi falar do Asas. São bem robustos. 
+
+Stripe é mais pra pagamento internacional, é algo um pouco mais robusto e o Asas é a versão brasileira desse... Isso, exatamente. Seria isso. E também tem outro alternativo que já se tu usa também é legal que é o mercado pago, tá? Esses três são os mais confiáveis, assim mais consolidados já no mercado hoje em dia, tá? Daí seria só essa questão de tu dar uma analisada, ver se tu acha que faz sentido pra ti um desses três gateways de pagamento.
+
+Só que o mercado pago, ele traz mais confiança pro usuário. É isso, são bem consolidados, né? O mercado pago, normalmente, muita gente já conhece tem toda uma questão, às vezes, de reembolso que as pessoas acham legal O mercado pago seria legal, sabe por quê? Porque causa desconfiança. Pensa o seguinte você tem uma consulta marcada no hospital israelita Albert Einstein. 
+
+E você não pode perder a consulta. Então você se programa pra pagar antes e você fica na dúvida será que eu pago o dinheiro? Será que esse lugar existe? Porque muitas vezes você não conhece. Você tá vindo de Goiânia pra se tratar em São Paulo Entende? Então você tem que... Eu conheço Asas, mas eu tô no corporativo, né? Muitas pessoas do público comum conhecem o mercado pago. 
+
+Se eu pudesse escolher eu escolheria o mercado pago. Pode ser, show de bola Felipe. Daí seria só a questão de tu me passar uma conta e eu já me convido como desenvolvedor lá e já deslogo. 
+
+É só pela questão de eu me convidar como desenvolvedor que eu já consigo pegar todos os acessos, chaves que eu consigo implementar certinho, tá Felipe? Então da minha parte pra essa reunião inicial do projeto, acho que seria isso, tá pessoal? Não vou nem tomar muito mais o tempo de vocês aí. Eu tô bem alinhado já. Qualquer situação que vocês precisem falar, só mandar mensagem pro Arthur, que ele sempre já me dá um toque aqui na hora já. 
+
+Normalmente, às vezes, eu pego demanda que vocês passam antes de começar o dia de trabalho, já resolvo tudo. Então tem toda essa questão, tá? E Arthur, você tá no grupo, você está Eu tô, eu tô Então é isso Bom, obrigado e bom trabalho, porque você trabalha bastante, né? Até dia 24 trabalha Com certeza, a gente tá muito bem alinhado a gente tá muito bem alinhado com o projeto vamos pra cima, valeu? Valeu pessoal, tchau tchau um abraço pessoal tchau tchau
+
+(Transcrito por TurboScribe. Atualize para Ilimitado para remover esta mensagem.)

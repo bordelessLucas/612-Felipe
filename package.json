@@ -1,15 +1,22 @@
 {
   "name": "matsu-612-felipe",
   "private": true,
-  "description": "Matsu — locação por temporada e gestão operacional",
-  "scripts": {
-    "dev": "npm run dev --workspace=apps/web",
-    "build": "npm run build --workspace=apps/web",
-    "preview": "npm run preview --workspace=apps/web",
-    "lint": "npm run lint --workspace=apps/web",
-    "deploy:hosting": "npm run build && firebase deploy --only hosting"
-  },
+  "description": "Matsu — locação por temporada e gestão operacional (monorepo MVP)",
   "workspaces": [
-    "apps/web"
-  ]
+    "apps/*",
+    "packages/*",
+    "services/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=web",
+    "dev:mobile": "npm run dev --workspace=mobile",
+    "dev:emulators": "firebase emulators:start",
+    "build": "npm run build --workspace=web",
+    "build:api": "npm run build --workspace=@matsu/api",
+    "lint": "npm run lint --workspace=web && npm run lint --workspace=mobile && npm run lint --workspace=@matsu/shared && npm run lint --workspace=@matsu/api",
+    "preview": "npm run preview --workspace=web",
+    "deploy:hosting": "npm run build && firebase deploy --only hosting",
+    "deploy:firestore": "firebase deploy --only firestore",
+    "deploy:functions": "npm run build:api && firebase deploy --only functions"
+  }
 }

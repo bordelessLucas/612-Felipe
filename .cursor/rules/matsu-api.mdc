@@ -1,0 +1,14 @@
+---
+description: Matsu API — Cloud Functions, Mercado Pago, Admin SDK
+globs: services/api/**/*
+alwaysApply: false
+---
+
+# Matsu API (`services/api`)
+
+Leia [services/api/context.md](../../services/api/context.md) e [services/api/.rules](../../services/api/.rules).
+
+Negócio e eventos: [context.md](../../context.md), [docs/eventos-notificacoes-integracoes.md](../../docs/eventos-notificacoes-integracoes.md).
+
+- Webhooks MP idempotentes; split ~20% no servidor.
+- Sem UI; secrets nunca em `apps/web` ou `apps/mobile`.

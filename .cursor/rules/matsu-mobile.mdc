@@ -1,0 +1,16 @@
+---
+description: Matsu mobile — Expo, guest + ops, NativeWind
+globs: apps/mobile/**/*
+alwaysApply: false
+---
+
+# Matsu Mobile (`apps/mobile`)
+
+Leia **antes de implementar:** [apps/mobile/context.md](../../apps/mobile/context.md) e [apps/mobile/.rules](../../apps/mobile/.rules).
+
+Negócio global: [context.md](../../context.md) · Concierge/ops: [docs/reuniao-2026-12-07.md](../../docs/reuniao-2026-12-07.md).
+
+- Foco: `guest` e `ops` — **mobile-first**; admin/owner pesado fica no web.
+- Expo Router (`app/`) + **NativeWind** (`className`); `@matsu/shared` para RBAC.
+- `.env` em `apps/mobile/` → `app.config.ts` / `src/lib/firebase/env.ts`.
+- UI PT-BR; marca **Matsu**; checkout MP via API, sem secrets no app.

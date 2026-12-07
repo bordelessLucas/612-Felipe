@@ -1,0 +1,45 @@
+# Regras — Matsu API (`services/api`)
+
+**Contexto:** [context.md](context.md) · **Global:** [../../context.md](../../context.md) · [../../.rules](../../.rules)
+
+---
+
+## Escopo
+
+- Firebase **Cloud Functions** (região `southamerica-east1`).
+- **firebase-admin** para Firestore/Auth; nunca expor service account ao client.
+
+---
+
+## Estrutura (evoluir)
+
+```
+src/
+  index.ts          # exports das functions
+  payments/         # MP adapter, webhooks
+  triggers/         # Firestore onWrite
+  http/             # rotas HTTPS públicas (webhooks)
+```
+
+- Adapter `PaymentProvider` — sem SDK MP espalhado.
+- Domínio tipado: importar de `@matsu/shared` quando couber.
+
+---
+
+## Segredos
+
+- `MERCADOPAGO_ACCESS_TOKEN`, webhook secret, service account: **env / Secret Manager** — não em `apps/*`.
+- Logs sem PAN, CPF completo ou tokens.
+
+---
+
+## Build
+
+- `tsc` → `lib/` · entry `lib/index.js`.
+- Deploy via `firebase.json` → `predeploy` build.
+
+---
+
+## Git
+
+- Conventional Commits; não commitar secrets.

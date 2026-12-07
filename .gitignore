@@ -4,6 +4,10 @@
 .env.*.local
 !.env.example
 
+# Expo
+.expo/
+apps/mobile/.expo/
+
 # Firebase
 .firebase/
 firebase-debug.log
@@ -16,6 +20,7 @@ ui-debug.log
 node_modules/
 dist/
 build/
+services/api/lib/
 .next/
 out/
 

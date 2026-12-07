@@ -44,7 +44,7 @@ Templates PT-BR; variáveis: nome hóspede, endereço, datas, link reserva.
 
 | Integração | v1 | Roadmap |
 |------------|----|---------|
-| Gateway pagamento | Adapter mock/sandbox | Produção + split |
+| Gateway pagamento | **Mercado Pago** (sandbox → prod) — decisão 07/12 | Split 20% Matsu |
 | Webhooks entrada | Endpoint stub + assinatura | Gateway real |
 | Object storage (fotos) | Local/dev + interface | S3/R2/compat |
 | E-mail (SMTP/Resend) | Opcional | Obrigatório transacional |

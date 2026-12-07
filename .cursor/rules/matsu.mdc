@@ -5,7 +5,15 @@ alwaysApply: true
 
 # Matsu
 
-Plataforma de locação por temporada + operação (Matsu). Leia `context.md` (índice mestre) antes de implementar. Detalhe: `docs/fluxos-estados-telas.md`, `docs/regras-negocio.md`, `docs/decisoes-cliente.md`, `docs/entendimento-negocio-matsu.md`.
+Plataforma short stay + concierge (marca Matsu). Monorepo: `apps/web`, `apps/mobile`, `services/api`, `packages/shared`.
+
+**Agente perdido:** use o `context.md` + `.rules` da pasta onde edita (`apps/web`, `apps/mobile`, `services/api`) — ver tabela em `context.md` §9.
+
+**UI:** `docs/design-system-agentes.md` (não abrir Figma salvo pedido). DS v1 pode mudar com aprovação do cliente.
+
+**Auth fundação:** `docs/specs/2026-12-07-fundacao-auth.md`.
+
+Global: `context.md`, `docs/arquitetura.md`, `docs/reuniao-2026-12-07.md`. Pagamentos: Mercado Pago, split ~20%. Reserva só na plataforma. H&S.
 
 ## Domínio
 

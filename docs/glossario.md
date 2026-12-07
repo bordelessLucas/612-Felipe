@@ -4,7 +4,9 @@ Termos em português (produto) e equivalentes sugeridos no código.
 
 | PT (UI / negócio) | EN (código / API) | Notas |
 |-------------------|-------------------|--------|
-| Matsu / Administrador | `admin` | Operador da empresa, não dono do imóvel |
+| Matsu / Administradora | `admin` | Felipe — condomínio, financeiro, operação (desktop) |
+| H&S (Habitação Social) | `hsEligible` | Diferencial vs Airbnb; unidades financiamento social |
+| Condoconta / MyCond | — | Stack financeira **condomínio** do cliente; fora do checkout v1 |
 | Proprietário | `owner` | Dono que cadastra e recebe repasse |
 | Hóspede | `guest` | Quem reserva e paga hospedagem |
 | Equipe operacional / Camareira | `ops` | Limpeza, checklists, fotos em campo |

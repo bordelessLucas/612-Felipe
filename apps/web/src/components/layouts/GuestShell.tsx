@@ -8,9 +8,7 @@ export function GuestShell() {
           Matsu
         </Link>
         <nav className="layout-guest__nav">
-          <Link to="/busca">Buscar</Link>
-          <Link to="/conta/reservas">Minhas reservas</Link>
-          <Link to="/entrar">Entrar</Link>
+          <Link to="/painel">Painel</Link>
         </nav>
       </header>
       <Outlet />

@@ -1,0 +1,83 @@
+# Regras — Matsu Mobile (`apps/mobile`)
+
+**Contexto:** [context.md](context.md) · **Negócio global:** [../../context.md](../../context.md) · **Comum ao monorepo:** [../../.rules](../../.rules)
+
+Quando este app virar repo `matsu-mobile`, este arquivo permanece a fonte de convenções **mobile**.
+
+---
+
+## Escopo do app
+
+- **Inclui:** `guest` e `ops` em **React Native (Expo)**.
+- **Não inclui:** painel admin desktop, owner web completo, implementação de webhooks MP (→ `services/api`).
+
+---
+
+## Estrutura
+
+```
+app/                # Expo Router — rotas file-based
+  _layout.tsx
+  index.tsx
+  entrar.tsx
+  (guest)/          # grupos futuros
+  (ops)/
+src/
+  features/         # domínio por pasta
+  components/       # UI RN reutilizável
+  lib/              # firebase client, api
+global.css          # @tailwind directives
+tailwind.config.js  # content: app/** e src/**
+```
+
+- Negócio em **`src/features/*`**; telas em `app/` delegam para features.
+- Novas rotas: manter nomes em inglês nos paths (`entrar` ok — copy PT na UI).
+
+---
+
+## Stack
+
+- **Expo SDK 58** · **Expo Router** · **TypeScript strict**.
+- **NativeWind v4** + **Tailwind 3.4** — estilos via `className`; não usar `StyleSheet` salvo animação/gesto que exija.
+- **Reanimated 4** + **worklets** (peer do Expo 58).
+- **Firebase:** mesma config que o web via `app.config.ts` / `expo-constants`.
+- **@matsu/shared** para RBAC e constantes de domínio.
+
+---
+
+## Ambiente
+
+- `.env` em **`apps/mobile/`** (cópia das `VITE_FIREBASE_*` do monorepo).
+- `app.config.ts` injeta em `expo.extra` — runtime usa `src/lib/firebase/env.ts`.
+- Sem secrets de MP no app; checkout via API.
+
+---
+
+## UX mobile
+
+- **`guest`:** descoberta rápida, datas e preço visíveis, poucos passos até pagar.
+- **`ops`:** listas do dia, estados claros (pendente / em andamento / feito), botões grandes, suporte offline futuro só se pedido.
+- Safe area: `react-native-safe-area-context`.
+- Marca **Matsu**; copy PT-BR.
+
+---
+
+## Monorepo
+
+- `metro.config.js` deve manter `watchFolders` e `nodeModulesPaths` na raiz — necessário para `@matsu/shared`.
+- Após alterar `packages/shared`, reiniciar Metro com `--clear`.
+
+---
+
+## Qualidade
+
+- Tipos explícitos em payloads API/Firestore.
+- Centavos para dinheiro; fuso `America/Sao_Paulo` na exibição.
+- Testar no **Expo Go** e em build dev Android quando mexer em nativo.
+
+---
+
+## Git
+
+- Conventional Commits em inglês.
+- Não commitar `.env` (listado no `.gitignore` do app).

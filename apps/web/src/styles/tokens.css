@@ -1,0 +1,61 @@
+/* Matsu design tokens v1 — docs/design-system.md */
+
+:root {
+  /* Brand */
+  --matsu-brand-ink: #1a1a1b;
+  --matsu-brand-sun: #d61c22;
+  --matsu-brand-tagline: #b85c63;
+
+  /* Surface */
+  --matsu-surface-default: #f8fafc;
+  --matsu-surface-raised: #ffffff;
+  --matsu-surface-subtle: #f1f5f9;
+  --matsu-surface-inverse: #1a1a1b;
+
+  /* Text */
+  --matsu-text-primary: #1a1a1b;
+  --matsu-text-secondary: #475569;
+  --matsu-text-tertiary: #94a3b8;
+  --matsu-text-on-inverse: #f8fafc;
+  --matsu-text-on-brand: #ffffff;
+
+  /* Border */
+  --matsu-border-default: #e2e8f0;
+  --matsu-border-strong: #cbd5e1;
+
+  /* Action */
+  --matsu-action-primary: #d61c22;
+  --matsu-action-primary-hover: #b0181d;
+  --matsu-action-secondary: #0d9488;
+  --matsu-action-secondary-hover: #0f766e;
+  --matsu-action-disabled: #cbd5e1;
+
+  /* Feedback */
+  --matsu-success-bg: #f0fdfa;
+  --matsu-success-border: #99f6e4;
+  --matsu-success-fg: #0f766e;
+  --matsu-warning-bg: #fffbeb;
+  --matsu-warning-border: #fde68a;
+  --matsu-warning-fg: #b45309;
+  --matsu-error-bg: #fef2f2;
+  --matsu-error-border: #fecaca;
+  --matsu-error-fg: #b0181d;
+  --matsu-info-bg: #eff6ff;
+  --matsu-info-border: #bfdbfe;
+  --matsu-info-fg: #1d4ed8;
+
+  /* Typography */
+  --matsu-font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --matsu-font-ui: 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  /* Radius */
+  --matsu-radius-sm: 4px;
+  --matsu-radius-md: 8px;
+  --matsu-radius-lg: 12px;
+  --matsu-radius-xl: 16px;
+
+  /* Shadow */
+  --matsu-shadow-sm: 0 1px 2px rgba(26, 26, 27, 0.06);
+  --matsu-shadow-md: 0 4px 12px rgba(26, 26, 27, 0.08);
+  --matsu-shadow-lg: 0 12px 32px rgba(26, 26, 27, 0.12);
+}

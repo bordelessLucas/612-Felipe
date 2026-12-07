@@ -1,10 +1,10 @@
 # Matsu — Entendimento geral do negócio
 
-Plataforma de locação por temporada e gestão operacional de imóveis.
+Plataforma de locação por temporada e gestão operacional (**marca Matsu**, administradora de condomínios + concierge).
 
-**Referência de mercado:** [stellastays.com](https://stellastays.com)
+**Referência de mercado:** [stellastays.com](https://stellastays.com) · **Alinhamento 07/12/2026:** [reuniao-2026-12-07.md](reuniao-2026-12-07.md) (H&S, split 20%, Mercado Pago, operação hotelaria).
 
-> **Navegação:** visão rápida para implementação → [context.md](../context.md). Fluxos/telas → [fluxos-estados-telas.md](fluxos-estados-telas.md). Regras → [regras-negocio.md](regras-negocio.md).
+> **Navegação:** implementação → [context.md](../context.md). Fluxos → [fluxos-estados-telas.md](fluxos-estados-telas.md). Decisões → [decisoes-cliente.md](decisoes-cliente.md).
 
 ---
 

@@ -169,7 +169,7 @@ Legenda: **P** público, **A** autenticado, prioridade **MVP** / **v1.1** / **la
 
 | ID | Tela | MVP |
 |----|------|-----|
-| A01 | Dashboard operacional (KPIs + dia) | MVP |
+| A01 | Dashboard operacional (KPIs + **turnover**: checkout → limpeza → próximo check-in) | MVP |
 | A02 | Imóveis (todos) + filtros status | MVP |
 | A03 | Aprovar/publicar imóvel (se D02) | MVP |
 | A04 | Proprietários (CRUD / vínculo) | MVP |

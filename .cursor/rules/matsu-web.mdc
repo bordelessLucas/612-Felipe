@@ -1,0 +1,16 @@
+---
+description: Matsu web — Vite/React, admin/owner/guest/ops no browser
+globs: apps/web/**/*
+alwaysApply: false
+---
+
+# Matsu Web (`apps/web`)
+
+Leia **antes de implementar:** [apps/web/context.md](../../apps/web/context.md) e [apps/web/.rules](../../apps/web/.rules).
+
+Negócio global: [context.md](../../context.md) · Reunião 07/12: [docs/reuniao-2026-12-07.md](../../docs/reuniao-2026-12-07.md).
+
+- Foco: **painel** `/painel/*` (admin/owner). Guest/ops → `apps/mobile`.
+- Env Firebase na raiz (`VITE_*`); estilo [docs/design-system-agentes.md](../../docs/design-system-agentes.md) — **não** NativeWind.
+- Negócio em `src/features/*`; MP/webhooks só em `services/api`.
+- UI PT-BR; marca **Matsu**. Sem recriar rotas scaffold vazias `/admin` `/ops`.

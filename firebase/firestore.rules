@@ -1,0 +1,41 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isSelf(userId) {
+      return signedIn() && request.auth.uid == userId;
+    }
+
+    function userDoc() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid));
+    }
+
+    function hasRole(role) {
+      return signedIn() && userDoc().data.role == role;
+    }
+
+    match /users/{userId} {
+      allow read: if isSelf(userId);
+
+      allow create: if isSelf(userId)
+        && request.resource.data.role == 'guest'
+        && request.resource.data.email is string
+        && request.resource.data.keys().hasAll(['role', 'email', 'createdAt']);
+
+      // Client may update profile fields but not escalate role
+      allow update: if isSelf(userId)
+        && request.resource.data.role == resource.data.role;
+
+      allow delete: if false;
+    }
+
+    // TODO: properties, reservations, serviceOrders — por papel (admin/owner/guest/ops)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,0 +1,82 @@
+# Regras — Matsu Web (`apps/web`)
+
+**Contexto:** [context.md](context.md) · **Negócio global:** [../../context.md](../../context.md) · **Comum ao monorepo:** [../../.rules](../../.rules)
+
+Quando este app virar repo `matsu-web`, este arquivo permanece a fonte de convenções **web**.
+
+---
+
+## Escopo do app
+
+- **Inclui:** painel gerencial (`admin`/`owner`) em `/painel/*` + landing pública `/`.
+- **Não inclui:** app Expo (→ `apps/mobile`), Cloud Functions, marketplace guest completo (fase futura / mobile).
+
+---
+
+## Estrutura
+
+```
+src/
+  routes/           # AppRouter
+  pages/painel/     # landing, login, placeholder
+  pages/marketplace/# landing pública
+  features/auth/    # AuthProvider, RequireAuth
+  components/       # layouts (GuestShell)
+  lib/firebase/
+```
+
+- Negócio em **`features/*`**.
+- Rotas atuais: `/`, `/painel`, `/painel/entrar`, `/painel/app`.
+- Sidebar admin completa: só quando módulos reais existirem (não reintroduzir `/admin` scaffold vazio).
+
+---
+
+## Stack
+
+- **Vite 8** + **React 19** + **TypeScript strict**.
+- **React Router 7** — guards por papel em rotas protegidas.
+- **Firebase JS SDK** — Auth, Firestore, Storage no cliente (respeitar rules).
+- **Estilo:** [docs/design-system.md](../../docs/design-system.md) — CSS em `src/index.css` até tokens definitivos; **não** NativeWind neste app.
+- **Alias:** `@/*` → `src/*` · `@matsu/shared` → pacote workspace.
+
+---
+
+## Ambiente
+
+- Variáveis: `.env` na **raiz do monorepo** (`envDir` no `vite.config.ts`).
+- Prefixo obrigatório no cliente: `VITE_`.
+- Sem `MERCADOPAGO_ACCESS_TOKEN` ou service account no front.
+
+---
+
+## Integração com o resto do monorepo
+
+| Necessidade | Onde |
+|-------------|------|
+| Enums, papéis, BPS comissão | `packages/shared` |
+| Checkout, webhook, split | `services/api` (callable/HTTP) |
+| Regras de escrita Firestore | `firebase/firestore.rules` |
+
+---
+
+## Qualidade
+
+- Tipos explícitos em respostas de API e snapshots Firestore.
+- Dinheiro em centavos (`amount_cents`).
+- Datas: UTC no armazenamento; exibir `America/Sao_Paulo`.
+- Evitar `any`.
+
+---
+
+## UI / copy
+
+- Português (PT-BR) em toda interface.
+- Marca **Matsu**.
+- Não inventar paleta/logo até [design-system.md](../../docs/design-system.md) publicar tokens de marca.
+
+---
+
+## Git
+
+- Conventional Commits em inglês.
+- Não commitar sem pedido explícito do usuário (sessão com agente).
