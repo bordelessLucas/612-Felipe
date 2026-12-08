@@ -30,6 +30,8 @@
 | API | [services/api/context.md](../services/api/context.md) · [services/api/.rules](../services/api/.rules) |
 | Design | [design-system-agentes.md](design-system-agentes.md) · [design-system.md](design-system.md) |
 | Spec Auth fundação | [specs/2026-12-07-fundacao-auth.md](specs/2026-12-07-fundacao-auth.md) |
+| Spec mobile onboarding + catálogo (2 fases) | [specs/2026-12-08-mobile-onboarding-catalogo.md](specs/2026-12-08-mobile-onboarding-catalogo.md) |
+| Relatório Fase 1 mobile (08/12) | [relatorio-2026-12-08-fase1-mobile-onboarding.md](relatorio-2026-12-08-fase1-mobile-onboarding.md) |
 
 Regras comuns do git/monorepo: [../.rules](../.rules).
 

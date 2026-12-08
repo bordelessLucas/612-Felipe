@@ -14,3 +14,4 @@ Negócio global: [context.md](../../context.md) · Concierge/ops: [docs/reuniao-
 - Expo Router (`app/`) + **NativeWind** (`className`); `@matsu/shared` para RBAC.
 - `.env` em `apps/mobile/` → `app.config.ts` / `src/lib/firebase/env.ts`.
 - UI PT-BR; marca **Matsu**; checkout MP via API, sem secrets no app.
+- Auth: logo Matsu (`MatsuLogo`) + **Voltar** em telas empilhadas (`BackButton`) — ver secção UX em `.rules`.

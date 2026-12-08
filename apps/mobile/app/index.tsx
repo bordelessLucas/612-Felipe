@@ -6,11 +6,11 @@ import { useAuth } from '../src/features/auth/AuthProvider'
 import { isOnboardingCompleted } from '../src/lib/onboarding'
 
 export default function Index() {
-  const { user, loading, configured } = useAuth()
-  const [onboardingDone, setOnboardingDone] = useState<boolean | null>(null)
+  const { user, loading, configured, profileComplete } = useAuth()
+  const [welcomeDone, setWelcomeDone] = useState<boolean | null>(null)
 
   useEffect(() => {
-    void isOnboardingCompleted().then(setOnboardingDone)
+    void isOnboardingCompleted().then(setWelcomeDone)
   }, [])
 
   if (!configured) {
@@ -23,7 +23,7 @@ export default function Index() {
     )
   }
 
-  if (loading || onboardingDone === null) {
+  if (loading || welcomeDone === null) {
     return (
       <View className="flex-1 items-center justify-center bg-matsu-surface">
         <ActivityIndicator color="#D61C22" />
@@ -31,12 +31,15 @@ export default function Index() {
     )
   }
 
-  if (!onboardingDone) {
-    return <Redirect href="/onboarding" />
+  if (user) {
+    if (!profileComplete) {
+      return <Redirect href="/(setup)/dados" />
+    }
+    return <Redirect href="/(app)" />
   }
 
-  if (user) {
-    return <Redirect href="/(app)" />
+  if (!welcomeDone) {
+    return <Redirect href="/onboarding" />
   }
 
   return <Redirect href="/(auth)" />

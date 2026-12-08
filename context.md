@@ -139,6 +139,8 @@ App nativo hóspede · integração Condoconta/MyCond no fluxo de reserva · cha
 | [design-system-cliente.md](docs/design-system-cliente.md) | Resumo para envio ao Felipe |
 | [brand/README.md](docs/brand/README.md) | Logo PNG/JPG (fundo e transparente) |
 | [specs/2026-12-07-fundacao-auth.md](docs/specs/2026-12-07-fundacao-auth.md) | Spec fundação Auth + shells web/mobile |
+| [specs/2026-12-08-mobile-onboarding-catalogo.md](docs/specs/2026-12-08-mobile-onboarding-catalogo.md) | Mobile: onboarding robusto + catálogo/detalhe (2 fases) |
+| [relatorio-2026-12-08-fase1-mobile-onboarding.md](docs/relatorio-2026-12-08-fase1-mobile-onboarding.md) | Relatório entrega Fase 1 mobile (welcome + auth + wizard) |
 | [arquitetura.md](docs/arquitetura.md) | Monorepo, API, mobile, banco único MVP |
 | [relatorio-2026-12-04.md](docs/relatorio-2026-12-04.md) | Entrega scaffold |
 | [relatorio-2026-12-07.md](docs/relatorio-2026-12-07.md) | Entrega 07/12 — monorepo, DS, Auth, deploy |
@@ -158,6 +160,7 @@ Transcrição: [import/reuniao-2026-12-07-transcricao.txt](docs/import/reuniao-2
 | `services/api/` | [services/api/context.md](services/api/context.md) + [services/api/.rules](services/api/.rules) |
 | UI / tokens | [docs/design-system-agentes.md](docs/design-system-agentes.md) (Figma opcional) |
 | Auth / shells fundação | [docs/specs/2026-12-07-fundacao-auth.md](docs/specs/2026-12-07-fundacao-auth.md) |
+| Mobile onboarding + catálogo | [docs/specs/2026-12-08-mobile-onboarding-catalogo.md](docs/specs/2026-12-08-mobile-onboarding-catalogo.md) |
 | `docs/`, negócio, várias apps | Este arquivo + [docs/fontes-contexto.md](docs/fontes-contexto.md) |
 
 ### Regras gerais

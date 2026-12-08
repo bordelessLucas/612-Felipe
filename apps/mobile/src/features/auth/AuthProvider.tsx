@@ -12,38 +12,43 @@ import {
   signOut as firebaseSignOut,
   type User,
 } from 'firebase/auth'
-import { doc, getDoc } from 'firebase/firestore'
-import { isRole, type Role } from '@matsu/shared'
 
-import { getFirebaseAuth, getFirebaseFirestore } from '../../lib/firebase/client'
+import { getFirebaseAuth } from '../../lib/firebase/client'
 import { isFirebaseConfigured } from '../../lib/firebase/env'
+import { fetchUserProfile, isProfileComplete } from './profile'
+import type { UserProfile } from './types'
 
 type AuthContextValue = {
   user: User | null
-  role: Role | null
+  profile: UserProfile | null
+  role: UserProfile['role'] | null
+  profileComplete: boolean
   loading: boolean
   configured: boolean
+  refreshProfile: () => Promise<void>
   signOut: () => Promise<void>
 }
 
 const AuthContext = createContext<AuthContextValue | null>(null)
 
-async function fetchRole(uid: string): Promise<Role | null> {
-  try {
-    const snap = await getDoc(doc(getFirebaseFirestore(), 'users', uid))
-    if (!snap.exists()) return null
-    const value = snap.data()?.role
-    return typeof value === 'string' && isRole(value) ? value : null
-  } catch {
-    return null
-  }
-}
-
 export function AuthProvider({ children }: { children: ReactNode }) {
   const configured = isFirebaseConfigured()
   const [user, setUser] = useState<User | null>(null)
-  const [role, setRole] = useState<Role | null>(null)
+  const [profile, setProfile] = useState<UserProfile | null>(null)
   const [loading, setLoading] = useState(configured)
+
+  const loadProfile = useCallback(async (next: User | null) => {
+    if (!next) {
+      setProfile(null)
+      return
+    }
+    try {
+      const docProfile = await fetchUserProfile(next.uid, next.email ?? '')
+      setProfile(docProfile)
+    } catch {
+      setProfile(null)
+    }
+  }, [])
 
   useEffect(() => {
     if (!configured) {
@@ -54,23 +59,34 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const auth = getFirebaseAuth()
     return onAuthStateChanged(auth, async (next) => {
       setUser(next)
-      if (next) {
-        setRole(await fetchRole(next.uid))
-      } else {
-        setRole(null)
-      }
+      await loadProfile(next)
       setLoading(false)
     })
-  }, [configured])
+  }, [configured, loadProfile])
+
+  const refreshProfile = useCallback(async () => {
+    await loadProfile(user)
+  }, [loadProfile, user])
 
   const signOut = useCallback(async () => {
     if (!configured) return
     await firebaseSignOut(getFirebaseAuth())
   }, [configured])
 
+  const profileComplete = isProfileComplete(profile)
+
   const value = useMemo(
-    () => ({ user, role, loading, configured, signOut }),
-    [user, role, loading, configured, signOut],
+    () => ({
+      user,
+      profile,
+      role: profile?.role ?? null,
+      profileComplete,
+      loading,
+      configured,
+      refreshProfile,
+      signOut,
+    }),
+    [user, profile, profileComplete, loading, configured, refreshProfile, signOut],
   )
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>

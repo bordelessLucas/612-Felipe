@@ -18,6 +18,8 @@ Ponto de entrada do agente em `apps/mobile`. Negócio global: [context.md](../..
 
 Auth: e-mail/senha Firebase (mesmo projeto que o web). Rotas iniciais: `app/index.tsx`, `app/entrar.tsx`.
 
+UX obrigatório ([`.rules`](.rules)): **logo Matsu** nas telas de auth; **Voltar** em toda tela empilhada (`BackButton` / destino seguro).
+
 ---
 
 ## 2. Stack local
@@ -48,6 +50,7 @@ Após mudar NativeWind/Metro: `npx expo start --clear`.
 6. Web de referência (ops responsivo): `apps/web/src/components/layouts/OpsLayout.tsx`  
 7. UI: [design-system-agentes.md](../../docs/design-system-agentes.md)  
 8. Fundação onboarding/auth: [specs/2026-12-07-fundacao-auth.md](../../docs/specs/2026-12-07-fundacao-auth.md)  
+9. Próximo epic mobile (2 fases): [specs/2026-12-08-mobile-onboarding-catalogo.md](../../docs/specs/2026-12-08-mobile-onboarding-catalogo.md) — onboarding robusto + catálogo/detalhe  
 
 Design: tokens `matsu-*` no Tailwind alinhados ao DS v1 (pode mudar com aprovação do cliente).
 
@@ -56,9 +59,11 @@ Design: tokens `matsu-*` no Tailwind alinhados ao DS v1 (pode mudar com aprovaç
 ## 4. MVP mobile (prioridade)
 
 1. ~~Onboarding + Auth (entrar/cadastrar) + placeholder~~ (feito — ver spec fundação)  
-2. Guest: catálogo simplificado → detalhe → reserva (API/MP)  
-3. Ops: fila do dia, checklist pós-checkout, câmera para fotos  
-4. Push (FCM) — quando D13 fechar canais  
+2. ~~**Fase 1** — welcome marketing + wizard perfil (`profileComplete`)~~ (feito — [spec 08/12](../../docs/specs/2026-12-08-mobile-onboarding-catalogo.md))  
+3. **Fase 2** — catálogo + detalhe imóvel (mock → Firestore), CTA reservar stub — mesma spec  
+4. Guest: datas + checkout MP + minhas reservas / check-in (mapa na spec; implementar depois)  
+5. Ops: fila do dia, checklist pós-checkout, câmera para fotos  
+6. Push (FCM) — quando D13 fechar canais  
 
 ---
 

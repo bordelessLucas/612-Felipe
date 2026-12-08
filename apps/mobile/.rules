@@ -60,6 +60,14 @@ tailwind.config.js  # content: app/** e src/**
 - Safe area: `react-native-safe-area-context`.
 - Marca **Matsu**; copy PT-BR.
 
+### Marca e navegação (obrigatório)
+
+- **Logo Matsu** nas telas de **login / cadastro / home auth** (e welcome quando fizer sentido). Usar `MatsuLogo` com `assets/logo-matsu.png` (asset **fundo branco** limpo — não usar PNG com halo/frestas). Em hero escuro: `framed` (placa branca arredondada), **centralizado**, tamanho ~96–112. Não substituir só por texto “Matsu”.
+- **Sempre** oferecer saída clara: botão **Voltar** (ou equivalente) em telas empilhadas (entrar, cadastrar, detalhe, wizard, stubs). O usuário **não** pode ficar preso sem caminho de volta.
+- Preferir `BackButton` (`src/components/ui/BackButton.tsx`): `router.back()` se houver histórico; senão `replace` para um destino seguro (ex. `/(auth)`).
+- Em fluxos de setup/wizard: Voltar entre passos; no primeiro passo, Voltar/Sair deve levar a auth ou logout — nunca dead-end.
+- **Teclado:** toda tela com `TextInput` (entrar, cadastrar, setup/wizard, formulários) deve usar `ScreenKeyboardAvoid` ou `KeyboardAvoidingView` com `behavior` em **iOS e Android** + `ScrollView` (`keyboardShouldPersistTaps="handled"`, `keyboardDismissMode="on-drag"`). Auth com hero: `AuthFormCard` já inclui isso. Android: `softwareKeyboardLayoutMode: "resize"` no `app.json`.
+
 ---
 
 ## Monorepo

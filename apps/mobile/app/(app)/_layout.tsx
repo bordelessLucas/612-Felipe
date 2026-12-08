@@ -4,7 +4,7 @@ import { ActivityIndicator, View } from 'react-native'
 import { useAuth } from '../../src/features/auth/AuthProvider'
 
 export default function AppGroupLayout() {
-  const { user, loading } = useAuth()
+  const { user, loading, profileComplete } = useAuth()
 
   if (loading) {
     return (
@@ -16,6 +16,10 @@ export default function AppGroupLayout() {
 
   if (!user) {
     return <Redirect href="/(auth)" />
+  }
+
+  if (!profileComplete) {
+    return <Redirect href="/(setup)/dados" />
   }
 
   return <Stack screenOptions={{ headerShown: false }} />
