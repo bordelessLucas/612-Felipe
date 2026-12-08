@@ -1,0 +1,257 @@
+import type { CatalogProperty } from './types'
+
+/** Mock curated for SP short-stay narrative (metrô / faculdade / H&S). */
+export const MOCK_PROPERTIES: CatalogProperty[] = [
+  {
+    id: 'prop-vila-mariana-01',
+    title: 'Studio luminoso perto do metrô Vila Mariana',
+    description:
+      'Studio mobiliado a 4 minutos a pé da estação Vila Mariana. Ideal para consulta médica, prova ou viagem de 1–3 noites. Wi-Fi estável, ar-condicionado e mesa de trabalho. Check-in com a equipe Matsu — chaves e orientação no local.',
+    propertyType: 'studio',
+    hsEligible: true,
+    city: 'São Paulo',
+    neighborhood: 'Vila Mariana',
+    nightlyPriceCents: 18900,
+    currency: 'BRL',
+    capacity: 2,
+    photos: [
+      {
+        url: 'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=1200&q=80',
+        alt: 'Sala do studio',
+      },
+      {
+        url: 'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=1200&q=80',
+        alt: 'Área de descanso',
+      },
+    ],
+    amenities: ['Wi-Fi', 'Ar-condicionado', 'Cozinha', 'Mesa de trabalho', 'TV'],
+    houseRules: 'Proibido fumar. Sem festas. Silêncio após 22h. Máximo 2 hóspedes. Check-out até 11h.',
+    hostNote:
+      'A Matsu entrega a chave e verifica o inventário. Em caso de dúvida, o concierge responde pelo WhatsApp do app.',
+    ratingAvg: 4.9,
+    reviewCount: 28,
+    reviews: [
+      {
+        id: 'r1',
+        authorName: 'Camila',
+        rating: 5,
+        body: 'Perfeito para a prova. Cheguei, peguei a chave e dormi bem. Limpo e quieto.',
+        createdAt: '2026-11-02',
+      },
+      {
+        id: 'r2',
+        authorName: 'Rafael',
+        rating: 5,
+        body: 'Metrô na porta. Operação da Matsu foi rápida no check-in.',
+        createdAt: '2026-10-18',
+      },
+      {
+        id: 'r3',
+        authorName: 'Julia',
+        rating: 4,
+        body: 'Studio pequeno mas bem equipado. Voltaria.',
+        createdAt: '2026-09-30',
+      },
+    ],
+  },
+  {
+    id: 'prop-santana-02',
+    title: 'Apartamento H&S — Santana, 1 quarto',
+    description:
+      'Unidade de habitação social mobiliada em condomínio parceiro. Quarto, sala e cozinha completa. Boa para estadias curtas próximas a hospitais da zona norte.',
+    propertyType: 'apartment',
+    hsEligible: true,
+    city: 'São Paulo',
+    neighborhood: 'Santana',
+    nightlyPriceCents: 16000,
+    currency: 'BRL',
+    capacity: 3,
+    photos: [
+      {
+        url: 'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=1200&q=80',
+        alt: 'Sala do apartamento',
+      },
+    ],
+    amenities: ['Wi-Fi', 'Máquina de lavar', 'Cozinha completa', 'Elevador'],
+    houseRules: 'Respeitar vizinhos. Sem animais nesta unidade. Lixo no local indicado do condomínio.',
+    hostNote: 'Unidade H&S. A Matsu cuida da limpeza entre hóspedes, incluindo louça.',
+    ratingAvg: 4.6,
+    reviewCount: 14,
+    reviews: [
+      {
+        id: 'r4',
+        authorName: 'Marcos',
+        rating: 5,
+        body: 'Ótimo custo-benefício. Limpeza impecável na saída anterior.',
+        createdAt: '2026-11-12',
+      },
+      {
+        id: 'r5',
+        authorName: 'Ana',
+        rating: 4,
+        body: 'Bem localizado. Wi-Fi ok para home office rápido.',
+        createdAt: '2026-10-05',
+      },
+    ],
+  },
+  {
+    id: 'prop-pinheiros-03',
+    title: 'Apartamento Pinheiros — 2 quartos',
+    description:
+      'Apartamento amplo próximo a comércio e transporte. Ideal para famílias pequenas ou colegas em viagem de trabalho. Varanda e ar em todos os ambientes.',
+    propertyType: 'apartment',
+    hsEligible: false,
+    city: 'São Paulo',
+    neighborhood: 'Pinheiros',
+    nightlyPriceCents: 32000,
+    currency: 'BRL',
+    capacity: 4,
+    photos: [
+      {
+        url: 'https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=1200&q=80',
+        alt: 'Living Pinheiros',
+      },
+      {
+        url: 'https://images.unsplash.com/photo-1484154218962-a197022b5858?w=1200&q=80',
+        alt: 'Cozinha',
+      },
+      {
+        url: 'https://images.unsplash.com/photo-1560185127-6ed189bf02f4?w=1200&q=80',
+        alt: 'Quarto',
+      },
+    ],
+    amenities: ['Wi-Fi', 'Ar-condicionado', 'Varanda', '2 quartos', 'Smart TV'],
+    houseRules: 'Máximo 4 hóspedes. Sem eventos. Check-in a partir das 15h.',
+    hostNote: 'Chave com a Matsu. Há estacionamento rotativo na rua — confirme vaga com o concierge.',
+    ratingAvg: 4.8,
+    reviewCount: 41,
+    reviews: [
+      {
+        id: 'r6',
+        authorName: 'Beatriz',
+        rating: 5,
+        body: 'Espaçoso e bem cuidado. Voltamos no mês seguinte.',
+        createdAt: '2026-11-20',
+      },
+      {
+        id: 'r7',
+        authorName: 'Paulo',
+        rating: 5,
+        body: 'Pinheiros é prático. Apartamento bate com as fotos.',
+        createdAt: '2026-10-28',
+      },
+    ],
+  },
+  {
+    id: 'prop-butanta-04',
+    title: 'Casa compacta perto da USP',
+    description:
+      'Casa térrea reformada a poucos minutos do campus. Quarto, sala e quintal pequeno. Perfeita para semana de provas ou congresso.',
+    propertyType: 'house',
+    hsEligible: false,
+    city: 'São Paulo',
+    neighborhood: 'Butantã',
+    nightlyPriceCents: 24000,
+    currency: 'BRL',
+    capacity: 3,
+    photos: [],
+    amenities: ['Wi-Fi', 'Quintal', 'Cozinha', 'Estacionamento na vaga'],
+    houseRules: 'Não usar churrasqueira após 21h. Portão sempre fechado. Sem pets.',
+    hostNote: 'Fotos do imóvel em atualização. A Matsu confirma o estado no check-in com checklist.',
+    ratingAvg: 4.4,
+    reviewCount: 9,
+    reviews: [
+      {
+        id: 'r8',
+        authorName: 'Diego',
+        rating: 4,
+        body: 'Bom para a USP. Casa simples e limpa.',
+        createdAt: '2026-09-14',
+      },
+    ],
+  },
+  {
+    id: 'prop-liberdade-05',
+    title: 'Studio Liberdade — H&S',
+    description:
+      'Studio compacto em prédio H&S próximo ao metrô São Joaquim. Cama queen, kitchenette e banheiro completo. Foco em estadias curtas com preço acessível.',
+    propertyType: 'studio',
+    hsEligible: true,
+    city: 'São Paulo',
+    neighborhood: 'Liberdade',
+    nightlyPriceCents: 14900,
+    currency: 'BRL',
+    capacity: 2,
+    photos: [
+      {
+        url: 'https://images.unsplash.com/photo-1536376072261-38c75010e6c9?w=1200&q=80',
+        alt: 'Studio Liberdade',
+      },
+    ],
+    amenities: ['Wi-Fi', 'Kitchenette', 'Ar-condicionado'],
+    houseRules: 'Silêncio após 22h. Sem visitantes extras. Check-out 11h.',
+    hostNote: 'Unidade H&S com operação Matsu. Pagamento somente pela plataforma.',
+    ratingAvg: 4.7,
+    reviewCount: 19,
+    reviews: [
+      {
+        id: 'r9',
+        authorName: 'Larissa',
+        rating: 5,
+        body: 'Barato, limpo e perto do metrô. Recomendo.',
+        createdAt: '2026-11-08',
+      },
+      {
+        id: 'r10',
+        authorName: 'Thiago',
+        rating: 4,
+        body: 'Espaço pequeno, mas cumpre o que promete.',
+        createdAt: '2026-10-11',
+      },
+    ],
+  },
+  {
+    id: 'prop-moema-06',
+    title: 'Apartamento Moema — 1 suíte',
+    description:
+      'Apartamento moderno perto do Parque Ibirapuera. Suíte, sala integrada e varanda gourmet. Para quem quer conforto em estadia curta.',
+    propertyType: 'apartment',
+    hsEligible: false,
+    city: 'São Paulo',
+    neighborhood: 'Moema',
+    nightlyPriceCents: 38000,
+    currency: 'BRL',
+    capacity: 2,
+    photos: [
+      {
+        url: 'https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=1200&q=80',
+        alt: 'Suíte Moema',
+      },
+      {
+        url: 'https://images.unsplash.com/photo-1554995207-c18c203602cb?w=1200&q=80',
+        alt: 'Varanda',
+      },
+    ],
+    amenities: ['Wi-Fi', 'Varanda gourmet', 'Academia do prédio', 'Piscina'],
+    houseRules: 'Respeitar regras do condomínio. Sem festas. Check-in 15h / check-out 11h.',
+    hostNote: 'Concierge Matsu agenda entrega de chave. Toalhas e amenities inclusos.',
+    ratingAvg: 4.9,
+    reviewCount: 33,
+    reviews: [
+      {
+        id: 'r11',
+        authorName: 'Helena',
+        rating: 5,
+        body: 'Lindo e silencioso. Experiência hotelaria de verdade.',
+        createdAt: '2026-11-25',
+      },
+      {
+        id: 'r12',
+        authorName: 'André',
+        rating: 5,
+        body: 'Vale o valor. Parque Ibirapuera a pé.',
+        createdAt: '2026-11-01',
+      },
+    ],
+  },
+]

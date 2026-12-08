@@ -1,6 +1,6 @@
 # Spec — Mobile guest: onboarding robusto + catálogo (2 fases)
 
-**Status:** Fase 1 implementada · Fase 2 pendente (código local / próximo commit)  
+**Status:** Fase 1 e Fase 2 implementadas  
 **App:** `apps/mobile` (hóspede; ops fica fora destas fases)  
 **Referência visual:** Airbnb (marketplace mobile) + tokens Matsu (`matsu-*`, DS v1)  
 **Fontes:** [context.md](../../context.md), [apps/mobile/context.md](../../apps/mobile/context.md), [reuniao-2026-12-07.md](../reuniao-2026-12-07.md), [fluxos-estados-telas.md](../fluxos-estados-telas.md), [regras-negocio.md](../regras-negocio.md), [fundacao-auth](2026-12-07-fundacao-auth.md)  
@@ -236,13 +236,15 @@ Evitar dashboard clutter; first viewport = foto dominante + título (regra visua
 
 ### 3.5 Critérios de aceite — Fase 2
 
-- [ ] Home lista mock com cards tocáveis
-- [ ] Detalhe com seções acima; placeholders de foto ok
-- [ ] Chips de tipo + H&S visíveis quando aplicável
-- [ ] Avaliações e regras/host note renderizam do mock
-- [ ] CTA Reservar não quebra — mensagem clara de próxima etapa
-- [ ] Adapter pronto para trocar mock → Firestore sem reescrever UI
-- [ ] Usuário sem `profileComplete` ainda não acessa catálogo (gate Fase 1)
+- [x] Home lista mock com cards tocáveis
+- [x] Detalhe com seções acima; placeholders de foto ok
+- [x] Chips de tipo + H&S visíveis quando aplicável
+- [x] Avaliações e regras/host note renderizam do mock
+- [x] CTA Reservar não quebra — mensagem clara de próxima etapa
+- [x] Adapter pronto para trocar mock → Firestore sem reescrever UI
+- [x] Usuário sem `profileComplete` ainda não acessa catálogo (gate Fase 1)
+
+**Código:** `src/features/catalog/*` · `app/(app)/index.tsx` · `app/(app)/imovel/[id].tsx` · `app/(app)/reservar/[id].tsx`
 
 ### 3.6 Fora de escopo — Fase 2
 

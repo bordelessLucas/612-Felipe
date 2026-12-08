@@ -60,7 +60,7 @@ Design: tokens `matsu-*` no Tailwind alinhados ao DS v1 (pode mudar com aprovaç
 
 1. ~~Onboarding + Auth (entrar/cadastrar) + placeholder~~ (feito — ver spec fundação)  
 2. ~~**Fase 1** — welcome marketing + wizard perfil (`profileComplete`)~~ (feito — [spec 08/12](../../docs/specs/2026-12-08-mobile-onboarding-catalogo.md))  
-3. **Fase 2** — catálogo + detalhe imóvel (mock → Firestore), CTA reservar stub — mesma spec  
+3. ~~**Fase 2** — catálogo + detalhe (mock) + CTA reservar stub~~ (feito — [relatório](../../docs/relatorio-2026-12-08-fase2-mobile-catalogo.md))  
 4. Guest: datas + checkout MP + minhas reservas / check-in (mapa na spec; implementar depois)  
 5. Ops: fila do dia, checklist pós-checkout, câmera para fotos  
 6. Push (FCM) — quando D13 fechar canais  
