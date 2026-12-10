@@ -328,7 +328,7 @@ code {
   gap: var(--space-3);
 }
 
-/* Panel shell — dashboard gerencial */
+/* Panel shell - dashboard gerencial */
 .panel-shell {
   display: grid;
   grid-template-columns: 240px 1fr;
