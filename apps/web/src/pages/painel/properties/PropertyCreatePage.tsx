@@ -1,7 +1,8 @@
-import { useState, type FormEvent } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { useEffect, useState, type FormEvent } from 'react'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 
 import { useAuth } from '@/features/auth/AuthProvider'
+import { listOwnerOptions } from '@/features/owners/api'
 import { createProperty } from '@/features/properties/api'
 import {
   PropertyFormFields,
@@ -10,6 +11,7 @@ import {
   validatePropertyForm,
   type PropertyFormValues,
 } from '@/features/properties/PropertyFormFields'
+import { formatFirebaseError } from '@/lib/firebase/errors'
 
 const INITIAL: PropertyFormValues = {
   title: '',
@@ -30,14 +32,29 @@ const INITIAL: PropertyFormValues = {
 export function PropertyCreatePage() {
   const { user, role } = useAuth()
   const navigate = useNavigate()
+  const [params] = useSearchParams()
   const isAdmin = role === 'admin'
+  const presetOwner = params.get('ownerId') ?? ''
 
   const [values, setValues] = useState<PropertyFormValues>(INITIAL)
+  const [ownerId, setOwnerId] = useState(presetOwner)
+  const [ownerOptions, setOwnerOptions] = useState<Array<{ id: string; label: string }>>([])
   const [publishMode, setPublishMode] = useState<'pending_review' | 'published' | 'draft'>(
     isAdmin ? 'published' : 'pending_review',
   )
   const [error, setError] = useState<string | null>(null)
   const [loading, setLoading] = useState(false)
+
+  useEffect(() => {
+    if (!isAdmin) return
+    void (async () => {
+      try {
+        setOwnerOptions(await listOwnerOptions())
+      } catch {
+        setOwnerOptions([])
+      }
+    })()
+  }, [isAdmin])
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault()
@@ -71,13 +88,13 @@ export function PropertyCreatePage() {
             : publishMode === 'published'
               ? 'pending_review'
               : publishMode,
-          ownerId: isAdmin ? null : user.uid,
+          ownerId: isAdmin ? ownerId || null : user.uid,
         },
         user.uid,
       )
       navigate(`/painel/app/imoveis/${id}`)
-    } catch {
-      setError('Não foi possível salvar. Verifique permissões e tente de novo.')
+    } catch (err) {
+      setError(formatFirebaseError(err, 'Não foi possível salvar o imóvel.'))
     } finally {
       setLoading(false)
     }
@@ -98,6 +115,20 @@ export function PropertyCreatePage() {
       </header>
 
       <form className="panel-form" onSubmit={(e) => void onSubmit(e)}>
+        {isAdmin ? (
+          <label>
+            Proprietário (opcional)
+            <select value={ownerId} onChange={(e) => setOwnerId(e.target.value)}>
+              <option value="">Matsu / sem owner vinculado</option>
+              {ownerOptions.map((o) => (
+                <option key={o.id} value={o.id}>
+                  {o.label}
+                </option>
+              ))}
+            </select>
+          </label>
+        ) : null}
+
         <PropertyFormFields
           values={values}
           onChange={(patch) => setValues((prev) => ({ ...prev, ...patch }))}

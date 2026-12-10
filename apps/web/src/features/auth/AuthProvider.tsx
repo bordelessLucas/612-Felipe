@@ -33,7 +33,9 @@ async function fetchRole(uid: string): Promise<Role | null> {
   try {
     const snap = await getDoc(doc(getFirebaseFirestore(), 'users', uid))
     if (!snap.exists()) return null
-    const value = snap.data()?.role
+    const data = snap.data()
+    if (data?.active === false) return null
+    const value = data?.role
     return typeof value === 'string' && isRole(value) ? value : null
   } catch {
     return null

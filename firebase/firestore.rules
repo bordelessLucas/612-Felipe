@@ -32,23 +32,39 @@ service cloud.firestore {
     }
 
     function isOwner() {
-      return hasRole('owner');
+      return hasRole('owner')
+        && (!('active' in userDoc().data) || userDoc().data.active != false);
     }
 
     function isPanelUser() {
       return isAdmin() || isOwner();
     }
 
+    function validUserRole() {
+      return request.resource.data.role in ['admin', 'owner', 'guest', 'ops'];
+    }
+
     match /users/{userId} {
       allow read: if isSelf(userId) || isAdmin();
 
-      allow create: if isSelf(userId)
-        && request.resource.data.role == 'guest'
-        && request.resource.data.email is string
-        && request.resource.data.keys().hasAll(['role', 'email', 'createdAt']);
+      allow create: if (
+          isSelf(userId)
+          && request.resource.data.role == 'guest'
+          && request.resource.data.email is string
+          && request.resource.data.keys().hasAll(['role', 'email', 'createdAt'])
+        )
+        || (
+          isAdmin()
+          && validUserRole()
+          && request.resource.data.email is string
+          && request.resource.data.keys().hasAll(['role', 'email', 'createdAt'])
+        );
 
-      allow update: if isSelf(userId)
-        && request.resource.data.role == resource.data.role;
+      allow update: if (
+          isSelf(userId)
+          && request.resource.data.role == resource.data.role
+        )
+        || isAdmin();
 
       allow delete: if false;
     }
@@ -84,7 +100,6 @@ service cloud.firestore {
         ];
       }
 
-      // Published catalog readable by any signed-in user (mobile guest later)
       allow read: if isAdmin()
         || (resource.data.status == 'published' && signedIn())
         || (isOwner() && resource.data.ownerId == request.auth.uid);

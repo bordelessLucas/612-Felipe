@@ -14,6 +14,7 @@ import {
   propertyTypeLabel,
 } from '@/features/properties/labels'
 import type { PropertyRecord } from '@/features/properties/types'
+import { formatFirebaseError } from '@/lib/firebase/errors'
 
 const FILTERS: Array<{ value: 'all' | PropertyStatus; label: string }> = [
   { value: 'all', label: 'Todos' },
@@ -41,6 +42,7 @@ export function PropertiesListPage() {
   const { user, role } = useAuth()
   const [params, setParams] = useSearchParams()
   const statusParam = params.get('status')
+  const ownerFilter = params.get('ownerId')
   const filter: 'all' | PropertyStatus =
     statusParam && isPropertyStatus(statusParam) ? statusParam : 'all'
 
@@ -59,8 +61,8 @@ export function PropertiesListPage() {
           ? await listPropertiesForAdmin()
           : await listPropertiesForOwner(user.uid)
       setItems(list)
-    } catch {
-      setError('Não foi possível carregar os imóveis.')
+    } catch (err) {
+      setError(formatFirebaseError(err, 'Não foi possível carregar os imóveis.'))
     } finally {
       setLoading(false)
     }
@@ -78,8 +80,10 @@ export function PropertiesListPage() {
             ? await listPropertiesForAdmin()
             : await listPropertiesForOwner(user.uid)
         if (active) setItems(list)
-      } catch {
-        if (active) setError('Não foi possível carregar os imóveis.')
+      } catch (err) {
+        if (active) {
+          setError(formatFirebaseError(err, 'Não foi possível carregar os imóveis.'))
+        }
       } finally {
         if (active) setLoading(false)
       }
@@ -89,10 +93,11 @@ export function PropertiesListPage() {
     }
   }, [user, role])
 
-  const visible = useMemo(
-    () => (filter === 'all' ? items : items.filter((p) => p.status === filter)),
-    [items, filter],
-  )
+  const visible = useMemo(() => {
+    let list = filter === 'all' ? items : items.filter((p) => p.status === filter)
+    if (ownerFilter) list = list.filter((p) => p.ownerId === ownerFilter)
+    return list
+  }, [items, filter, ownerFilter])
 
   const pendingCount = items.filter((p) => p.status === 'pending_review').length
 
@@ -105,8 +110,8 @@ export function PropertiesListPage() {
     try {
       await deleteProperty(p.id)
       await load()
-    } catch {
-      setError('Não foi possível excluir o imóvel.')
+    } catch (err) {
+      setError(formatFirebaseError(err, 'Não foi possível excluir o imóvel.'))
     } finally {
       setDeletingId(null)
     }

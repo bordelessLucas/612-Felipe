@@ -1,16 +1,5 @@
 import { ModuleShell } from '@/components/painel/ModuleShell'
 
-export function OwnersModulePage() {
-  return (
-    <ModuleShell
-      title="Proprietários"
-      screenId="A04"
-      description="Vínculo de owners, contas de repasse e carteira por condomínio."
-      hint="Próximo: listar users com role owner e vincular imóveis."
-    />
-  )
-}
-
 export function ReservationsModulePage() {
   return (
     <ModuleShell

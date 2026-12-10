@@ -9,10 +9,13 @@ import { DashboardOverviewPage } from '@/pages/painel/DashboardOverviewPage'
 import {
   FinanceModulePage,
   OperationsModulePage,
-  OwnersModulePage,
   ReservationsModulePage,
   UsersModulePage,
 } from '@/pages/painel/ModuleStubPages'
+import { OwnerCreatePage } from '@/pages/painel/owners/OwnerCreatePage'
+import { OwnerDetailPage } from '@/pages/painel/owners/OwnerDetailPage'
+import { OwnerEditPage } from '@/pages/painel/owners/OwnerEditPage'
+import { OwnersListPage } from '@/pages/painel/owners/OwnersListPage'
 import { PainelLandingPage } from '@/pages/painel/PainelLandingPage'
 import { PainelLoginPage } from '@/pages/painel/PainelLoginPage'
 import { PropertiesListPage } from '@/pages/painel/properties/PropertiesListPage'
@@ -51,7 +54,10 @@ export function AppRouter() {
           <Route path="imoveis/:id/editar" element={<PropertyEditPage />} />
           <Route path="imoveis/:id" element={<PropertyDetailPage />} />
 
-          <Route path="proprietarios" element={<OwnersModulePage />} />
+          <Route path="proprietarios" element={<OwnersListPage />} />
+          <Route path="proprietarios/novo" element={<OwnerCreatePage />} />
+          <Route path="proprietarios/:id/editar" element={<OwnerEditPage />} />
+          <Route path="proprietarios/:id" element={<OwnerDetailPage />} />
           <Route path="reservas" element={<ReservationsModulePage />} />
           <Route path="operacao" element={<OperationsModulePage />} />
           <Route path="financeiro" element={<FinanceModulePage />} />
