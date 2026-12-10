@@ -1,6 +1,6 @@
-/** Bootstrap master admins (UID Firebase Auth) — promote via Firestore users/{uid}.role */
+/** Bootstrap master admins (UID Firebase Auth) — painel web only; never expose admin UI on mobile. */
 export const MASTER_ADMIN_UIDS = [
-  '6fokUc1NsDSvfnoU7CKGV6tHJbq2',
+  'MqaCogv6pCVvn1RLvx5tJltsRU02',
 ] as const
 
 export function isMasterAdminUid(uid: string): boolean {

@@ -14,26 +14,119 @@ service cloud.firestore {
       return get(/databases/$(database)/documents/users/$(request.auth.uid));
     }
 
+    function hasUserDoc() {
+      return signedIn() && exists(/databases/$(database)/documents/users/$(request.auth.uid));
+    }
+
     function hasRole(role) {
-      return signedIn() && userDoc().data.role == role;
+      return hasUserDoc() && userDoc().data.role == role;
+    }
+
+    // Bootstrap master admin (same UID as packages/shared MASTER_ADMIN_UIDS)
+    function isMasterAdmin() {
+      return signedIn() && request.auth.uid == 'MqaCogv6pCVvn1RLvx5tJltsRU02';
+    }
+
+    function isAdmin() {
+      return isMasterAdmin() || hasRole('admin');
+    }
+
+    function isOwner() {
+      return hasRole('owner');
+    }
+
+    function isPanelUser() {
+      return isAdmin() || isOwner();
     }
 
     match /users/{userId} {
-      allow read: if isSelf(userId);
+      allow read: if isSelf(userId) || isAdmin();
 
       allow create: if isSelf(userId)
         && request.resource.data.role == 'guest'
         && request.resource.data.email is string
         && request.resource.data.keys().hasAll(['role', 'email', 'createdAt']);
 
-      // Client may update profile fields but not escalate role
       allow update: if isSelf(userId)
         && request.resource.data.role == resource.data.role;
 
       allow delete: if false;
     }
 
-    // TODO: properties, reservations, serviceOrders — por papel (admin/owner/guest/ops)
+    match /properties/{propertyId} {
+      function propertyKeysOk() {
+        return request.resource.data.keys().hasAll([
+          'title',
+          'description',
+          'propertyType',
+          'hsEligible',
+          'city',
+          'nightlyPriceCents',
+          'currency',
+          'capacity',
+          'photos',
+          'amenities',
+          'houseRules',
+          'status',
+          'ownerId',
+          'createdBy',
+          'createdAt'
+        ]);
+      }
+
+      function validStatus() {
+        return request.resource.data.status in [
+          'draft',
+          'pending_review',
+          'published',
+          'suspended',
+          'archived'
+        ];
+      }
+
+      // Published catalog readable by any signed-in user (mobile guest later)
+      allow read: if isAdmin()
+        || (resource.data.status == 'published' && signedIn())
+        || (isOwner() && resource.data.ownerId == request.auth.uid);
+
+      allow create: if isPanelUser()
+        && propertyKeysOk()
+        && validStatus()
+        && request.resource.data.currency == 'BRL'
+        && request.resource.data.createdBy == request.auth.uid
+        && request.resource.data.nightlyPriceCents is int
+        && request.resource.data.nightlyPriceCents > 0
+        && (
+          isAdmin()
+          || (
+            isOwner()
+            && request.resource.data.ownerId == request.auth.uid
+            && request.resource.data.status in ['draft', 'pending_review']
+          )
+        );
+
+      allow update: if isAdmin()
+        || (
+          isOwner()
+          && resource.data.ownerId == request.auth.uid
+          && request.resource.data.ownerId == resource.data.ownerId
+          && request.resource.data.createdBy == resource.data.createdBy
+          && validStatus()
+          && (
+            (
+              request.resource.data.status == resource.data.status
+              && resource.data.status in ['draft', 'pending_review']
+            )
+            || (
+              resource.data.status == 'draft'
+              && request.resource.data.status == 'pending_review'
+            )
+          )
+        );
+
+      allow delete: if isAdmin();
+    }
+
     match /{document=**} {
       allow read, write: if false;
     }

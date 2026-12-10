@@ -10,6 +10,7 @@ Quando este app virar repo `matsu-mobile`, este arquivo permanece a fonte de con
 
 - **Inclui:** `guest` e `ops` em **React Native (Expo)**.
 - **Não inclui:** painel admin desktop, owner web completo, implementação de webhooks MP (→ `services/api`).
+- **Segurança:** zero rotas/telas de `admin` neste app — master admin e gestão só no web (`/painel/*`).
 
 ---
 

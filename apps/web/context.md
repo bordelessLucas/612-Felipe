@@ -11,7 +11,7 @@ Este arquivo é o **ponto de entrada do agente** ao trabalhar só em `apps/web`.
 
 | Papel | Rotas | Prioridade UI |
 |-------|--------|----------------|
-| `admin` / `owner` | `/painel`, `/painel/entrar`, `/painel/app` | **Desktop-first**, sóbrio |
+| `admin` / `owner` | `/painel`, `/painel/entrar`, `/painel/app/*` | **Desktop-first**, sóbrio (sidebar + módulos) |
 | Público | `/` | Landing mínima (catálogo no mobile) |
 
 Auth: `/painel/entrar` · E-mail/senha Firebase ([D20](../../docs/decisoes-cliente.md)).
@@ -45,6 +45,7 @@ Comandos (raiz): `npm run dev` · `npm run build` · `npm run deploy:hosting`
 6. [arquitetura.md](../../docs/arquitetura.md) — limites web vs api vs mobile  
 7. UI: [design-system-agentes.md](../../docs/design-system-agentes.md) (sem abrir Figma)  
 8. Fundação painel/auth: [specs/2026-12-07-fundacao-auth.md](../../docs/specs/2026-12-07-fundacao-auth.md)  
+9. Painel módulos + imóveis: [specs/2026-12-10-painel-admin-imoveis.md](../../docs/specs/2026-12-10-painel-admin-imoveis.md)  
 
 Decisões: [decisoes-cliente.md](../../docs/decisoes-cliente.md) · Regras: [regras-negocio.md](../../docs/regras-negocio.md)
 
@@ -53,10 +54,11 @@ Decisões: [decisoes-cliente.md](../../docs/decisoes-cliente.md) · Regras: [reg
 ## 4. MVP web (prioridade)
 
 1. ~~Auth painel~~ `/painel`, `/painel/entrar`, `/painel/app` + `AuthProvider` (feito)  
-2. Admin dashboard turnover (checkout → limpeza → próximo check-in)  
-3. Owner: imóvel mobiliado, fotos, H&S, conta repasse  
-4. Guest: catálogo, reserva, checkout MP (via API)  
-5. Ops: fila e checklist pós-checkout  
+2. ~~Shell painel (sidebar + módulos) + imóveis cadastro/aprovação~~ (feito — spec 10/12)  
+3. Admin dashboard turnover real (checkout → limpeza → próximo check-in)  
+4. Owner: fotos Storage, conta repasse  
+5. Guest: catálogo Firestore no mobile, reserva, checkout MP (via API)  
+6. Ops: fila e checklist pós-checkout  
 
 ---
 

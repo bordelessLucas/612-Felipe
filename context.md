@@ -140,6 +140,7 @@ App nativo hóspede · integração Condoconta/MyCond no fluxo de reserva · cha
 | [brand/README.md](docs/brand/README.md) | Logo PNG/JPG (fundo e transparente) |
 | [specs/2026-12-07-fundacao-auth.md](docs/specs/2026-12-07-fundacao-auth.md) | Spec fundação Auth + shells web/mobile |
 | [specs/2026-12-08-mobile-onboarding-catalogo.md](docs/specs/2026-12-08-mobile-onboarding-catalogo.md) | Mobile: onboarding robusto + catálogo/detalhe (2 fases) |
+| [specs/2026-12-10-painel-admin-imoveis.md](docs/specs/2026-12-10-painel-admin-imoveis.md) | Painel web: shell módulos + cadastro/aprovação imóveis |
 | [relatorio-2026-12-08-fase1-mobile-onboarding.md](docs/relatorio-2026-12-08-fase1-mobile-onboarding.md) | Relatório entrega Fase 1 mobile (welcome + auth + wizard) |
 | [relatorio-2026-12-08-fase2-mobile-catalogo.md](docs/relatorio-2026-12-08-fase2-mobile-catalogo.md) | Relatório entrega Fase 2 mobile (catálogo + detalhe) |
 | [arquitetura.md](docs/arquitetura.md) | Monorepo, API, mobile, banco único MVP |

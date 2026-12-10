@@ -14,7 +14,7 @@ Ponto de entrada do agente em `apps/mobile`. Negócio global: [context.md](../..
 | `guest` | Busca, reserva, pagamento, “minhas reservas” | **Mobile-first** (app nativo alvo [D14](../../docs/decisoes-cliente.md)) |
 | `ops` | Limpeza, chaves, checklist, fotos em campo | **Mobile-first**, uma mão |
 
-**Fora do escopo deste app (use web):** dashboard `admin`, painel `owner` desktop, financeiro pesado em tabela larga.
+**Fora do escopo deste app (use web):** dashboard `admin`, painel `owner` desktop, financeiro pesado em tabela larga. **Nunca** expor UI/rotas de administrador no mobile — gestão só em `/painel/*` (`apps/web`).
 
 Auth: e-mail/senha Firebase (mesmo projeto que o web). Rotas iniciais: `app/index.tsx`, `app/entrar.tsx`.
 

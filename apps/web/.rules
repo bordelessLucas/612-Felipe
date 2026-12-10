@@ -17,17 +17,19 @@ Quando este app virar repo `matsu-web`, este arquivo permanece a fonte de conven
 
 ```
 src/
-  routes/           # AppRouter
-  pages/painel/     # landing, login, placeholder
-  pages/marketplace/# landing pública
-  features/auth/    # AuthProvider, RequireAuth
-  components/       # layouts (GuestShell)
+  routes/                 # AppRouter
+  pages/painel/           # landing, login, dashboard, properties, stubs
+  pages/marketplace/      # landing pública
+  features/auth/          # AuthProvider, RequireAuth, RequirePanelAccess
+  features/properties/    # Firestore properties API
+  components/layouts/     # GuestShell, PanelLayout (sidebar)
+  components/painel/      # ModuleShell
   lib/firebase/
 ```
 
 - Negócio em **`features/*`**.
-- Rotas atuais: `/`, `/painel`, `/painel/entrar`, `/painel/app`.
-- Sidebar admin completa: só quando módulos reais existirem (não reintroduzir `/admin` scaffold vazio).
+- Rotas painel: `/painel/app/visao-geral`, `imoveis`, `imoveis/novo`, `imoveis/:id` + shells (`proprietarios`, `reservas`, `operacao`, `financeiro`, `usuarios`).
+- Novos módulos: adicionar item em `PanelLayout` + rota + página (ou `ModuleShell`) — **não** recriar `/admin` scaffold.
 
 ---
 

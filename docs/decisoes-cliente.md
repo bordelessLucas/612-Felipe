@@ -5,7 +5,7 @@ Legenda: **confirmado** na reunião 07/12/2026 quando indicado. Demais itens: `c
 | ID | Assunto | Pergunta | Resposta | Data | Impacto técnico |
 |----|---------|----------|----------|------|-----------------|
 | D01 | Modelo de negócio | Marketplace aberto ou curado? | **Curado:** construtores parceiros (condomínios short stay) + captação comercial de condomínios que saíram do Airbnb; não é “qualquer um na rua” | 2026-12-07 | Onboarding, `Property.condominiumId`, aprovação |
-| D02 | Publicação imóvel | Auto ou aprovação admin? | _TBD_ | | `draft` → `published` |
+| D02 | Publicação imóvel | Auto ou aprovação admin? | **Aprovação admin** (owner → `pending_review`; admin publica). Admin pode publicar direto no cadastro curado. | 2026-12-10 | `draft` / `pending_review` → `published` |
 | D03 | Reservas | Aprovação manual? | _TBD_ | | Estados `pending_approval` |
 | D04 | Pagamentos | Gateway? | **Mercado Pago** (preferência do cliente) | 2026-12-07 | `MercadoPagoPaymentProvider`, webhooks |
 | D05 | Split / comissão | % administradora? | **~20%** por locação (referência Airbnb; validar % exato) | 2026-12-07 | `Commission` default 20%, config |
@@ -47,6 +47,6 @@ Repo **612-Felipe** = produto **Matsu** (locação + concierge + split). Outros 
 | E08 | Mobile | **Expo SDK 58**, **Expo Router**, **NativeWind v4** + Tailwind 3.4; `@matsu/shared` | 2026-12-07 |
 | E09 | Design system | Figma + [design-system.md](design-system.md); agentes usam [design-system-agentes.md](design-system-agentes.md); **v1 proposta** até aprovação cliente | 2026-12-07 |
 | E10 | Fundação Auth | Spec [specs/2026-12-07-fundacao-auth.md](specs/2026-12-07-fundacao-auth.md): mobile onboarding+entrar+cadastrar; web painel só entrar; pós-login placeholder | 2026-12-07 |
-| E11 | Admin master | UID `6fokUc1NsDSvfnoU7CKGV6tHJbq2` → `users/{uid}.role = admin` + `MASTER_ADMIN_UIDS` em `@matsu/shared` | 2026-12-07 |
+| E11 | Admin master | UID `MqaCogv6pCVvn1RLvx5tJltsRU02` → `users/{uid}.role = admin` + `MASTER_ADMIN_UIDS` em `@matsu/shared` (painel **web only**) | 2026-12-10 |
 
 Detalhe: [arquitetura.md](arquitetura.md). Atualizar [context.md](../context.md) quando novas decisões fecharem.
