@@ -18,9 +18,10 @@ O painel web deixou de ser só login/placeholder e passou a ter **shell gerencia
 | Ops | Master admin UID atualizado; favicon Matsu no Vite |
 | Demo | Hosting Firebase + rules (ver §8) |
 
-**URL produção:** https://felipe-8c2b2.web.app  
-**Painel:** https://felipe-8c2b2.web.app/painel/entrar  
-**Imóveis (após login admin):** https://felipe-8c2b2.web.app/painel/app/imoveis
+**Demo pública (desta entrega):** https://dist-pi-nine-45.vercel.app/painel/entrar  
+**Imóveis (após login admin):** https://dist-pi-nine-45.vercel.app/painel/app/imoveis  
+**Prod Firebase (alvo oficial):** https://felipe-8c2b2.web.app/painel/entrar — redeploy pendente de conta com permissão no projeto `felipe-8c2b2`  
+**Local:** http://localhost:5174/painel/entrar
 
 ---
 
@@ -140,7 +141,13 @@ Master admin UID no shared/rules: `MqaCogv6pCVvn1RLvx5tJltsRU02` (além do(s) an
 |-------|----------------|
 | Build + Hosting | `npm run deploy:hosting` |
 | Rules | `npm run deploy:firestore` |
-| Prod | https://felipe-8c2b2.web.app/painel/app/imoveis |
+| Prod (alvo) | https://felipe-8c2b2.web.app/painel/app/imoveis |
+| Local atualizado | http://localhost:5174/painel/entrar |
+
+**Status 10/12 (esta sessão):** código commitado e no GitHub (`main`). Build de produção OK.  
+Demo pública no Vercel: https://dist-pi-nine-45.vercel.app (proteção SSO desligada).  
+Deploy Firebase **pendente** — CLI logada como `borderlessrerond@gmail.com` sem acesso a `felipe-8c2b2` (403).  
+Para atualizar o hosting oficial: `firebase login` com a conta dona → `npm run deploy:firestore` → `npm run deploy:hosting`.
 
 Spec detalhada: [specs/2026-12-10-painel-admin-imoveis.md](specs/2026-12-10-painel-admin-imoveis.md)
 
