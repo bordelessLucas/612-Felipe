@@ -1,10 +1,32 @@
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 
 import { useAuth } from '@/features/auth/AuthProvider'
+import { loadDashboardStats, type DashboardStats } from '@/features/dashboard/queries'
+import { formatNightlyBrl } from '@/features/properties/labels'
+import { formatFirebaseError } from '@/lib/firebase/errors'
 
 export function DashboardOverviewPage() {
   const { role } = useAuth()
   const isAdmin = role === 'admin'
+  const [stats, setStats] = useState<DashboardStats | null>(null)
+  const [error, setError] = useState<string | null>(null)
+
+  useEffect(() => {
+    if (!isAdmin) return
+    let active = true
+    void (async () => {
+      try {
+        const data = await loadDashboardStats()
+        if (active) setStats(data)
+      } catch (err) {
+        if (active) setError(formatFirebaseError(err, 'KPIs indisponíveis.'))
+      }
+    })()
+    return () => {
+      active = false
+    }
+  }, [isAdmin])
 
   return (
     <div className="panel-page">
@@ -18,28 +40,49 @@ export function DashboardOverviewPage() {
         <span className="panel-badge">A01</span>
       </header>
 
+      {error ? (
+        <div className="feedback feedback--warning" role="status">
+          {error}
+        </div>
+      ) : null}
+
       <div className="panel-kpi-grid">
         <div className="panel-kpi">
           <span className="panel-kpi__label">Check-outs hoje</span>
-          <strong className="panel-kpi__value">—</strong>
-          <span className="panel-kpi__hint">Turnover (em breve)</span>
+          <strong className="panel-kpi__value">
+            {isAdmin && stats ? stats.checkoutsToday : '—'}
+          </strong>
+          <span className="panel-kpi__hint">Turnover</span>
         </div>
         <div className="panel-kpi">
           <span className="panel-kpi__label">Limpezas pendentes</span>
-          <strong className="panel-kpi__value">—</strong>
+          <strong className="panel-kpi__value">
+            {isAdmin && stats ? stats.openCleaningOrders : '—'}
+          </strong>
           <span className="panel-kpi__hint">Operação</span>
         </div>
         <div className="panel-kpi">
-          <span className="panel-kpi__label">Próximos check-ins</span>
-          <strong className="panel-kpi__value">—</strong>
+          <span className="panel-kpi__label">Próximos check-ins (7 dias)</span>
+          <strong className="panel-kpi__value">
+            {isAdmin && stats ? stats.checkinsNext7Days : '—'}
+          </strong>
           <span className="panel-kpi__hint">Agenda</span>
         </div>
         <div className="panel-kpi">
-          <span className="panel-kpi__label">A repassar</span>
-          <strong className="panel-kpi__value">—</strong>
-          <span className="panel-kpi__hint">Financeiro</span>
+          <span className="panel-kpi__label">Líquido owners (ledger)</span>
+          <strong className="panel-kpi__value">
+            {isAdmin && stats ? formatNightlyBrl(stats.ownerNetCents) : '—'}
+          </strong>
+          <span className="panel-kpi__hint">Financeiro demo</span>
         </div>
       </div>
+
+      {isAdmin && stats ? (
+        <p className="panel-page__lead">
+          {stats.pendingProperties} imóvel(is) aguardando aprovação ·{' '}
+          {stats.pendingPaymentReservations} reserva(s) aguardando pagamento
+        </p>
+      ) : null}
 
       <section className="panel-section">
         <h2>Atalhos</h2>
@@ -65,10 +108,7 @@ export function DashboardOverviewPage() {
             <strong>Imóveis</strong> — cadastro e aprovação (ativo)
           </li>
           <li>
-            <strong>Operação</strong> — turnover checkout → limpeza → check-in (shell)
-          </li>
-          <li>
-            <strong>Reservas / Financeiro</strong> — acompanham o fluxo guest no mobile (shell)
+            <strong>Reservas / Operação / Financeiro</strong> — ativos em modo manual (pré-MP)
           </li>
         </ul>
       </section>

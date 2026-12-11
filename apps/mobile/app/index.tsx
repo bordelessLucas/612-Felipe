@@ -3,10 +3,14 @@ import { useEffect, useState } from 'react'
 import { ActivityIndicator, Text, View } from 'react-native'
 
 import { useAuth } from '../src/features/auth/AuthProvider'
+import {
+  isOwnerBasicsComplete,
+  isOwnerRepasseComplete,
+} from '../src/features/auth/profile'
 import { isOnboardingCompleted } from '../src/lib/onboarding'
 
 export default function Index() {
-  const { user, loading, configured, profileComplete } = useAuth()
+  const { user, loading, configured, profileComplete, profile } = useAuth()
   const [welcomeDone, setWelcomeDone] = useState<boolean | null>(null)
 
   useEffect(() => {
@@ -32,6 +36,21 @@ export default function Index() {
   }
 
   if (user) {
+    if (profile?.role === 'owner') {
+      if (profile.ownerOnboardingComplete) {
+        return <Redirect href="/(owner)" />
+      }
+      if (!isOwnerBasicsComplete(profile)) {
+        return <Redirect href="/(owner-setup)/dados" />
+      }
+      if (!profile.documentNumber) {
+        return <Redirect href="/(owner-setup)/documento" />
+      }
+      if (!isOwnerRepasseComplete(profile)) {
+        return <Redirect href="/(owner-setup)/repasse" />
+      }
+      return <Redirect href="/(owner-setup)/imovel" />
+    }
     if (!profileComplete) {
       return <Redirect href="/(setup)/dados" />
     }

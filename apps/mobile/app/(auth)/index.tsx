@@ -50,7 +50,12 @@ export default function AuthHomeScreen() {
             </Link>
             <Link href="/(auth)/cadastrar" asChild>
               <Pressable className="items-center rounded-xl border border-white/80 py-4">
-                <Text className="text-base font-semibold text-white">Criar conta</Text>
+                <Text className="text-base font-semibold text-white">Criar conta (hóspede)</Text>
+              </Pressable>
+            </Link>
+            <Link href="/(auth)/cadastrar-proprietario" asChild>
+              <Pressable className="items-center rounded-xl border border-white/40 py-3">
+                <Text className="text-sm font-semibold text-white/95">Anunciar meu imóvel</Text>
               </Pressable>
             </Link>
           </View>

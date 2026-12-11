@@ -141,6 +141,7 @@ App nativo hóspede · integração Condoconta/MyCond no fluxo de reserva · cha
 | [specs/2026-12-07-fundacao-auth.md](docs/specs/2026-12-07-fundacao-auth.md) | Spec fundação Auth + shells web/mobile |
 | [specs/2026-12-08-mobile-onboarding-catalogo.md](docs/specs/2026-12-08-mobile-onboarding-catalogo.md) | Mobile: onboarding robusto + catálogo/detalhe (2 fases) |
 | [specs/2026-12-10-painel-admin-imoveis.md](docs/specs/2026-12-10-painel-admin-imoveis.md) | Painel web: shell módulos + cadastro/aprovação imóveis |
+| [specs/2026-12-11-fechamento-funcional-pre-blaze.md](docs/specs/2026-12-11-fechamento-funcional-pre-blaze.md) | **Fechamento funcional** pré-Blaze: painel reservas/operação manual, mobile catálogo Firestore + proprietário 1º imóvel, fronteira MP |
 | [relatorio-2026-12-08-fase1-mobile-onboarding.md](docs/relatorio-2026-12-08-fase1-mobile-onboarding.md) | Relatório entrega Fase 1 mobile (welcome + auth + wizard) |
 | [relatorio-2026-12-08-fase2-mobile-catalogo.md](docs/relatorio-2026-12-08-fase2-mobile-catalogo.md) | Relatório entrega Fase 2 mobile (catálogo + detalhe) |
 | [arquitetura.md](docs/arquitetura.md) | Monorepo, API, mobile, banco único MVP |
@@ -163,6 +164,7 @@ Transcrição: [import/reuniao-2026-12-07-transcricao.txt](docs/import/reuniao-2
 | UI / tokens | [docs/design-system-agentes.md](docs/design-system-agentes.md) (Figma opcional) |
 | Auth / shells fundação | [docs/specs/2026-12-07-fundacao-auth.md](docs/specs/2026-12-07-fundacao-auth.md) |
 | Mobile onboarding + catálogo | [docs/specs/2026-12-08-mobile-onboarding-catalogo.md](docs/specs/2026-12-08-mobile-onboarding-catalogo.md) |
+| Fechar MVP sem checkout MP (Blaze pendente) | [specs/2026-12-11-fechamento-funcional-pre-blaze.md](docs/specs/2026-12-11-fechamento-funcional-pre-blaze.md) |
 | `docs/`, negócio, várias apps | Este arquivo + [docs/fontes-contexto.md](docs/fontes-contexto.md) |
 
 ### Regras gerais

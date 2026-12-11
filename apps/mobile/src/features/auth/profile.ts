@@ -42,6 +42,16 @@ export function mapUserDoc(data: Record<string, unknown>, fallbackEmail: string)
   const role = typeof roleRaw === 'string' && isRole(roleRaw) ? roleRaw : 'guest'
   const documentType = (asString(data.documentType) as DocumentType | null) ?? null
 
+  const payoutRaw = data.payoutAccount
+  const payoutAccount =
+    payoutRaw && typeof payoutRaw === 'object'
+      ? {
+          holderName: asString((payoutRaw as Record<string, unknown>).holderName),
+          taxId: asString((payoutRaw as Record<string, unknown>).taxId),
+          pixKey: asString((payoutRaw as Record<string, unknown>).pixKey),
+        }
+      : null
+
   const profile: UserProfile = {
     role,
     email: asString(data.email) ?? fallbackEmail,
@@ -53,6 +63,9 @@ export function mapUserDoc(data: Record<string, unknown>, fallbackEmail: string)
     marketingOptIn: asBool(data.marketingOptIn),
     termsAcceptedAt: asIsoDate(data.termsAcceptedAt),
     profileComplete: asBool(data.profileComplete),
+    active: data.active !== false,
+    ownerOnboardingComplete: asBool(data.ownerOnboardingComplete),
+    payoutAccount,
   }
 
   if (!profile.profileComplete && isProfileComplete({ ...profile, profileComplete: false })) {
@@ -84,7 +97,64 @@ export async function ensureGuestUserDoc(input: {
     marketingOptIn: false,
     termsAcceptedAt: null,
     profileComplete: false,
+    payoutAccount: null,
+    ownerOnboardingComplete: false,
     createdAt: serverTimestamp(),
+  })
+}
+
+export async function ensureOwnerUserDoc(input: {
+  uid: string
+  email: string
+}): Promise<void> {
+  await setDoc(doc(getFirebaseFirestore(), 'users', input.uid), {
+    role: 'owner',
+    email: input.email,
+    active: false,
+    displayName: null,
+    phone: null,
+    documentType: null,
+    documentNumber: null,
+    preferredCity: null,
+    marketingOptIn: false,
+    termsAcceptedAt: null,
+    profileComplete: false,
+    ownerOnboardingComplete: false,
+    payoutAccount: null,
+    createdAt: serverTimestamp(),
+  })
+}
+
+export function isOwnerBasicsComplete(profile: UserProfile | null | undefined): boolean {
+  if (!profile || profile.role !== 'owner') return false
+  return Boolean(profile.displayName && profile.phone)
+}
+
+export function isOwnerRepasseComplete(profile: UserProfile | null | undefined): boolean {
+  if (!profile?.payoutAccount) return false
+  return Boolean(profile.payoutAccount.pixKey && profile.payoutAccount.holderName)
+}
+
+export async function saveOwnerPayout(
+  uid: string,
+  data: { holderName: string; taxId: string; pixKey: string },
+): Promise<void> {
+  await updateDoc(doc(getFirebaseFirestore(), 'users', uid), {
+    payoutAccount: {
+      holderName: data.holderName.trim(),
+      taxId: onlyDigits(data.taxId),
+      pixKey: data.pixKey.trim(),
+    },
+    termsAcceptedAt: new Date().toISOString(),
+    updatedAt: serverTimestamp(),
+  })
+}
+
+export async function completeOwnerOnboarding(uid: string): Promise<void> {
+  await updateDoc(doc(getFirebaseFirestore(), 'users', uid), {
+    ownerOnboardingComplete: true,
+    termsAcceptedAt: new Date().toISOString(),
+    updatedAt: serverTimestamp(),
   })
 }
 

@@ -53,9 +53,14 @@ export default function CatalogHomeScreen() {
           <View className="pb-4 pt-2">
             <View className="mb-4 flex-row items-center justify-between">
               <MatsuLogo size={52} framed={false} />
-              <Pressable onPress={() => void signOut()} hitSlop={8}>
-                <Text className="text-sm font-medium text-matsu-secondary">Sair</Text>
-              </Pressable>
+              <View className="flex-row gap-4">
+                <Pressable onPress={() => router.push('/(app)/reservas')} hitSlop={8}>
+                  <Text className="text-sm font-medium text-matsu-secondary">Reservas</Text>
+                </Pressable>
+                <Pressable onPress={() => void signOut()} hitSlop={8}>
+                  <Text className="text-sm font-medium text-matsu-secondary">Sair</Text>
+                </Pressable>
+              </View>
             </View>
             <Text className="text-2xl font-semibold text-matsu-ink">Olá, {firstName}</Text>
             <Text className="mt-1 text-base text-matsu-muted">

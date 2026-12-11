@@ -2,6 +2,12 @@ import type { Role } from '@matsu/shared'
 
 export type DocumentType = 'cpf'
 
+export type PayoutAccount = {
+  holderName: string | null
+  taxId: string | null
+  pixKey: string | null
+}
+
 export type UserProfile = {
   role: Role
   email: string
@@ -13,6 +19,9 @@ export type UserProfile = {
   marketingOptIn: boolean
   termsAcceptedAt: string | null
   profileComplete: boolean
+  active: boolean
+  ownerOnboardingComplete: boolean
+  payoutAccount: PayoutAccount | null
 }
 
 export type ProfileDraft = {

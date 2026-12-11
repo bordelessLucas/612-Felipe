@@ -31,13 +31,32 @@ service cloud.firestore {
       return isMasterAdmin() || hasRole('admin');
     }
 
-    function isOwner() {
-      return hasRole('owner')
+    function isOwnerRole() {
+      return hasRole('owner');
+    }
+
+    function isActiveOwner() {
+      return isOwnerRole()
+        && (!('active' in userDoc().data) || userDoc().data.active != false);
+    }
+
+    function isOps() {
+      return hasRole('ops')
         && (!('active' in userDoc().data) || userDoc().data.active != false);
     }
 
     function isPanelUser() {
-      return isAdmin() || isOwner();
+      return isAdmin() || isActiveOwner();
+    }
+
+    function isGuest() {
+      return hasRole('guest');
+    }
+
+    function ownsProperty(propertyId) {
+      return exists(/databases/$(database)/documents/properties/$(propertyId))
+        && get(/databases/$(database)/documents/properties/$(propertyId)).data.ownerId
+          == request.auth.uid;
     }
 
     function validUserRole() {
@@ -52,6 +71,13 @@ service cloud.firestore {
           && request.resource.data.role == 'guest'
           && request.resource.data.email is string
           && request.resource.data.keys().hasAll(['role', 'email', 'createdAt'])
+        )
+        || (
+          isSelf(userId)
+          && request.resource.data.role == 'owner'
+          && request.resource.data.active == false
+          && request.resource.data.email is string
+          && request.resource.data.keys().hasAll(['role', 'email', 'createdAt', 'active'])
         )
         || (
           isAdmin()
@@ -102,10 +128,10 @@ service cloud.firestore {
 
       allow read: if isAdmin()
         || (resource.data.status == 'published' && signedIn())
-        || (isOwner() && resource.data.ownerId == request.auth.uid);
+        || (isOwnerRole() && resource.data.ownerId == request.auth.uid);
 
-      allow create: if isPanelUser()
-        && propertyKeysOk()
+      // Owners inativos (onboarding mobile) também podem enviar o 1º imóvel — não exige isPanelUser().
+      allow create: if propertyKeysOk()
         && validStatus()
         && request.resource.data.currency == 'BRL'
         && request.resource.data.createdBy == request.auth.uid
@@ -114,7 +140,7 @@ service cloud.firestore {
         && (
           isAdmin()
           || (
-            isOwner()
+            isOwnerRole()
             && request.resource.data.ownerId == request.auth.uid
             && request.resource.data.status in ['draft', 'pending_review']
           )
@@ -122,7 +148,7 @@ service cloud.firestore {
 
       allow update: if isAdmin()
         || (
-          isOwner()
+          isOwnerRole()
           && resource.data.ownerId == request.auth.uid
           && request.resource.data.ownerId == resource.data.ownerId
           && request.resource.data.createdBy == resource.data.createdBy
@@ -140,6 +166,75 @@ service cloud.firestore {
         );
 
       allow delete: if isAdmin();
+    }
+
+    match /reservations/{reservationId} {
+      function reservationKeysOk() {
+        return request.resource.data.keys().hasAll([
+          'propertyId',
+          'guestId',
+          'checkIn',
+          'checkOut',
+          'nightCount',
+          'nightlyPriceCentsSnapshot',
+          'subtotalCents',
+          'feesCents',
+          'totalCents',
+          'currency',
+          'status',
+          'paymentMode',
+          'createdAt'
+        ]);
+      }
+
+      function validReservationStatus() {
+        return request.resource.data.status in [
+          'pending_payment',
+          'pending_approval',
+          'confirmed',
+          'checked_in',
+          'checked_out',
+          'cancelled'
+        ];
+      }
+
+      allow read: if isAdmin()
+        || (isGuest() && resource.data.guestId == request.auth.uid)
+        || (isOwnerRole() && ownsProperty(resource.data.propertyId));
+
+      allow create: if signedIn()
+        && isGuest()
+        && reservationKeysOk()
+        && validReservationStatus()
+        && request.resource.data.guestId == request.auth.uid
+        && request.resource.data.currency == 'BRL'
+        && request.resource.data.status == 'pending_payment'
+        && request.resource.data.paymentMode == 'manual';
+
+      allow update: if isAdmin()
+        || (
+          isGuest()
+          && resource.data.guestId == request.auth.uid
+          && request.resource.data.guestId == resource.data.guestId
+          && request.resource.data.status == resource.data.status
+        );
+
+      allow delete: if isAdmin();
+    }
+
+    match /service_orders/{orderId} {
+      allow read: if isAdmin()
+        || (isOwnerRole() && ownsProperty(resource.data.propertyId))
+        || (isOps() && resource.data.assignedOpsId == request.auth.uid);
+
+      allow create, update: if isAdmin();
+      allow delete: if isAdmin();
+    }
+
+    match /ledger_entries/{entryId} {
+      allow read: if isAdmin()
+        || (isOwnerRole() && resource.data.ownerId == request.auth.uid);
+      allow create, update, delete: if isAdmin();
     }
 
     match /{document=**} {

@@ -221,8 +221,8 @@ export default function PropertyDetailScreen() {
             <View className="mb-4 h-1 w-10 self-center rounded-full bg-slate-300" />
             <Text className="text-xl font-semibold text-matsu-ink">Seleção de datas</Text>
             <Text className="mt-2 text-base leading-6 text-matsu-muted">
-              Em breve você escolhe check-in e check-out, vê o resumo de preço e paga pela
-              plataforma Matsu (Mercado Pago).
+              Escolha check-in e check-out e solicite a reserva. Pagamento automático (Mercado Pago)
+              após upgrade do plano Firebase Blaze.
             </Text>
             <Pressable
               className="mt-6 items-center rounded-xl bg-matsu-primary py-4"

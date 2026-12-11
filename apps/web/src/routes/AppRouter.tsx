@@ -6,12 +6,11 @@ import { RequireAuth } from '@/features/auth/RequireAuth'
 import { RequirePanelAccess } from '@/features/auth/RequirePanelAccess'
 import { HomePage } from '@/pages/marketplace/HomePage'
 import { DashboardOverviewPage } from '@/pages/painel/DashboardOverviewPage'
-import {
-  FinanceModulePage,
-  OperationsModulePage,
-  ReservationsModulePage,
-  UsersModulePage,
-} from '@/pages/painel/ModuleStubPages'
+import { FinancePage } from '@/pages/painel/finance/FinancePage'
+import { OperationsPage } from '@/pages/painel/operations/OperationsPage'
+import { ReservationDetailPage } from '@/pages/painel/reservations/ReservationDetailPage'
+import { ReservationsListPage } from '@/pages/painel/reservations/ReservationsListPage'
+import { OpsUsersPage } from '@/pages/painel/users/OpsUsersPage'
 import { OwnerCreatePage } from '@/pages/painel/owners/OwnerCreatePage'
 import { OwnerDetailPage } from '@/pages/painel/owners/OwnerDetailPage'
 import { OwnerEditPage } from '@/pages/painel/owners/OwnerEditPage'
@@ -58,10 +57,11 @@ export function AppRouter() {
           <Route path="proprietarios/novo" element={<OwnerCreatePage />} />
           <Route path="proprietarios/:id/editar" element={<OwnerEditPage />} />
           <Route path="proprietarios/:id" element={<OwnerDetailPage />} />
-          <Route path="reservas" element={<ReservationsModulePage />} />
-          <Route path="operacao" element={<OperationsModulePage />} />
-          <Route path="financeiro" element={<FinanceModulePage />} />
-          <Route path="usuarios" element={<UsersModulePage />} />
+          <Route path="reservas" element={<ReservationsListPage />} />
+          <Route path="reservas/:id" element={<ReservationDetailPage />} />
+          <Route path="operacao" element={<OperationsPage />} />
+          <Route path="financeiro" element={<FinancePage />} />
+          <Route path="usuarios" element={<OpsUsersPage />} />
         </Route>
 
         <Route path="*" element={<PlaceholderPage title="Página não encontrada" />} />
