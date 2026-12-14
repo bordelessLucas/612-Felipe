@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Navigate } from 'react-router-dom'
+import { Link, Navigate } from 'react-router-dom'
 import { todayDateSaoPaulo } from '@matsu/shared'
 
 import { useAuth } from '@/features/auth/AuthProvider'
@@ -137,8 +137,10 @@ export function OperationsPage() {
               <tbody>
                 {orders.map((o) => (
                   <tr key={o.id}>
-                    <td>{o.propertyId}</td>
-                    <td>{o.reservationId}</td>
+                    <td>{o.propertyTitle ?? o.propertyId}</td>
+                    <td>
+                      <Link to={`/painel/app/reservas/${o.reservationId}`}>Reserva</Link>
+                    </td>
                     <td>{o.status}</td>
                     <td>
                       <select

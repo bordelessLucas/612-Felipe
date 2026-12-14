@@ -33,6 +33,8 @@
 | Spec mobile onboarding + catálogo (2 fases) | [specs/2026-12-08-mobile-onboarding-catalogo.md](specs/2026-12-08-mobile-onboarding-catalogo.md) |
 | Spec painel admin + imóveis (10/12) | [specs/2026-12-10-painel-admin-imoveis.md](specs/2026-12-10-painel-admin-imoveis.md) |
 | Spec fechamento funcional pré-Blaze (11/12) | [specs/2026-12-11-fechamento-funcional-pre-blaze.md](specs/2026-12-11-fechamento-funcional-pre-blaze.md) |
+| Pendências / estimativa cliente (11/12) | [estimativa-pendencias-matsu.md](estimativa-pendencias-matsu.md) |
+| Relatório 14/12 rules + demo + APK | [relatorio-2026-12-14-revisao-rules-demo-apk.md](relatorio-2026-12-14-revisao-rules-demo-apk.md) |
 | Relatório Fase 1 mobile (08/12) | [relatorio-2026-12-08-fase1-mobile-onboarding.md](relatorio-2026-12-08-fase1-mobile-onboarding.md) |
 | Relatório Fase 2 mobile (08/12) | [relatorio-2026-12-08-fase2-mobile-catalogo.md](relatorio-2026-12-08-fase2-mobile-catalogo.md) |
 

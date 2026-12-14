@@ -12,6 +12,7 @@ import {
 import { isServiceOrderStatus, type ServiceOrderStatus } from '@matsu/shared'
 
 import { getFirebaseFirestore } from '@/lib/firebase/client'
+import { getProperty } from '@/features/properties/api'
 import type { ReservationRecord } from '@/features/reservations/types'
 
 export type ServiceOrderRecord = {
@@ -75,10 +76,16 @@ export async function createCleaningOrderForReservation(
 export async function listOpenServiceOrders(): Promise<ServiceOrderRecord[]> {
   const snap = await getDocs(collection(getFirebaseFirestore(), 'service_orders'))
   const open = new Set(['requested', 'scheduled', 'assigned', 'in_progress'])
-  return snap.docs
+  const rows = snap.docs
     .map((d) => mapOrder(d.id, d.data()))
     .filter((o) => open.has(o.status))
     .sort((a, b) => (a.dueAt ?? '').localeCompare(b.dueAt ?? ''))
+  return Promise.all(
+    rows.map(async (o) => {
+      const property = await getProperty(o.propertyId)
+      return { ...o, propertyTitle: property?.title }
+    }),
+  )
 }
 
 export async function assignServiceOrder(

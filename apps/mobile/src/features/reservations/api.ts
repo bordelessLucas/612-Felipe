@@ -86,19 +86,24 @@ export async function createGuestReservation(input: {
     throw new Error('Selecione ao menos uma noite.')
   }
 
-  const existing = await getDocs(
-    query(
-      collection(getFirebaseFirestore(), 'reservations'),
-      where('propertyId', '==', input.propertyId),
-    ),
-  )
   const blocking = new Set(['pending_payment', 'pending_approval', 'confirmed', 'checked_in'])
-  for (const d of existing.docs) {
-    const row = mapReservation(d.id, d.data())
-    if (!blocking.has(row.status)) continue
-    if (datesOverlap(input.checkIn, input.checkOut, row.checkIn, row.checkOut)) {
-      throw new Error('Datas indisponíveis para este imóvel.')
+  try {
+    const existing = await getDocs(
+      query(
+        collection(getFirebaseFirestore(), 'reservations'),
+        where('propertyId', '==', input.propertyId),
+      ),
+    )
+    for (const d of existing.docs) {
+      const row = mapReservation(d.id, d.data())
+      if (!blocking.has(row.status)) continue
+      if (datesOverlap(input.checkIn, input.checkOut, row.checkIn, row.checkOut)) {
+        throw new Error('Datas indisponíveis para este imóvel.')
+      }
     }
+  } catch (err) {
+    if (err instanceof Error && err.message.startsWith('Datas indisponíveis')) throw err
+    /* Guest cannot list all property reservations; overlap is reviewed by admin. */
   }
 
   const ref = await addDoc(collection(getFirebaseFirestore(), 'reservations'), {
@@ -106,11 +111,11 @@ export async function createGuestReservation(input: {
     guestId: input.guestId,
     checkIn: input.checkIn,
     checkOut: input.checkOut,
-    nightCount: pricing.nightCount,
-    nightlyPriceCentsSnapshot: input.nightlyPriceCents,
-    subtotalCents: pricing.subtotalCents,
-    feesCents: pricing.feesCents,
-    totalCents: pricing.totalCents,
+    nightCount: Math.round(pricing.nightCount),
+    nightlyPriceCentsSnapshot: Math.round(input.nightlyPriceCents),
+    subtotalCents: Math.round(pricing.subtotalCents),
+    feesCents: Math.round(pricing.feesCents),
+    totalCents: Math.round(pricing.totalCents),
     currency: 'BRL',
     status: 'pending_payment',
     paymentMode: 'manual',

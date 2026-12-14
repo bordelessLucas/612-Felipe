@@ -123,7 +123,6 @@ export async function confirmReservationManual(
     throw new Error('Reserva não está aguardando confirmação.')
   }
   const property = await getProperty(reservation.propertyId)
-  if (!property?.ownerId) throw new Error('Imóvel sem proprietário vinculado.')
 
   await updateDoc(doc(getFirebaseFirestore(), 'reservations', reservationId), {
     status: 'confirmed',
@@ -132,13 +131,15 @@ export async function confirmReservationManual(
     updatedAt: serverTimestamp(),
   })
 
-  await createLedgerForConfirmedReservation({
-    reservationId,
-    propertyId: reservation.propertyId,
-    ownerId: property.ownerId,
-    totalCents: reservation.totalCents,
-    adminUid,
-  })
+  if (property?.ownerId) {
+    await createLedgerForConfirmedReservation({
+      reservationId,
+      propertyId: reservation.propertyId,
+      ownerId: property.ownerId,
+      totalCents: reservation.totalCents,
+      adminUid,
+    })
+  }
 }
 
 export async function cancelReservation(

@@ -148,6 +148,7 @@ App nativo hóspede · integração Condoconta/MyCond no fluxo de reserva · cha
 | [relatorio-2026-12-04.md](docs/relatorio-2026-12-04.md) | Entrega scaffold |
 | [relatorio-2026-12-07.md](docs/relatorio-2026-12-07.md) | Entrega 07/12 — monorepo, DS, Auth, deploy |
 | [relatorio-2026-12-11-fechamento-pre-blaze-eas.md](docs/relatorio-2026-12-11-fechamento-pre-blaze-eas.md) | Entrega 11/12 — fechamento pré-Blaze, reservas manual, mobile owner/guest, EAS |
+| [relatorio-2026-12-14-revisao-rules-demo-apk.md](docs/relatorio-2026-12-14-revisao-rules-demo-apk.md) | Entrega 14/12 — rules, gaps demo, Hosting, APK EAS, prints |
 
 Transcrição: [import/reuniao-2026-12-07-transcricao.txt](docs/import/reuniao-2026-12-07-transcricao.txt).
 

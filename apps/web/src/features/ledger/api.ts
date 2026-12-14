@@ -1,9 +1,11 @@
 import {
   addDoc,
   collection,
+  doc,
   getDocs,
   query,
   serverTimestamp,
+  updateDoc,
   where,
   type DocumentData,
 } from 'firebase/firestore'
@@ -20,6 +22,7 @@ export type LedgerRecord = {
   amountCents: number
   currency: 'BRL'
   source: 'manual' | 'mercadopago'
+  payoutMarked: boolean
   createdAt: unknown
   createdBy: string
 }
@@ -34,6 +37,7 @@ function mapLedger(id: string, data: DocumentData): LedgerRecord {
     amountCents: Number(data.amountCents ?? 0),
     currency: 'BRL',
     source: data.source === 'mercadopago' ? 'mercadopago' : 'manual',
+    payoutMarked: data.payoutMarked === true,
     createdAt: data.createdAt ?? null,
     createdBy: String(data.createdBy ?? ''),
   }
@@ -55,6 +59,7 @@ export async function createLedgerForConfirmedReservation(input: {
     ownerId: input.ownerId,
     currency: 'BRL' as const,
     source: 'manual' as const,
+    payoutMarked: false,
     createdAt: serverTimestamp(),
     createdBy: input.adminUid,
   }
@@ -81,6 +86,13 @@ export async function listLedgerForOwner(ownerId: string): Promise<LedgerRecord[
     query(collection(getFirebaseFirestore(), 'ledger_entries'), where('ownerId', '==', ownerId)),
   )
   return snap.docs.map((d) => mapLedger(d.id, d.data()))
+}
+
+export async function markLedgerPayout(entryId: string, payoutMarked: boolean): Promise<void> {
+  await updateDoc(doc(getFirebaseFirestore(), 'ledger_entries', entryId), {
+    payoutMarked,
+    updatedAt: serverTimestamp(),
+  })
 }
 
 export function sumLedgerByKind(

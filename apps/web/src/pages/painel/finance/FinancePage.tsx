@@ -5,6 +5,7 @@ import { formatNightlyBrl } from '@/features/properties/labels'
 import {
   listLedgerEntries,
   listLedgerForOwner,
+  markLedgerPayout,
   sumLedgerByKind,
   type LedgerRecord,
 } from '@/features/ledger/api'
@@ -40,6 +41,19 @@ export function FinancePage() {
 
   const commission = sumLedgerByKind(entries, 'commission')
   const ownerNet = sumLedgerByKind(entries, 'owner_net')
+  const isAdmin = role === 'admin'
+
+  async function togglePayout(entry: LedgerRecord) {
+    setError(null)
+    try {
+      await markLedgerPayout(entry.id, !entry.payoutMarked)
+      setEntries((prev) =>
+        prev.map((e) => (e.id === entry.id ? { ...e, payoutMarked: !e.payoutMarked } : e)),
+      )
+    } catch (err) {
+      setError(formatFirebaseError(err, 'Não foi possível marcar o repasse.'))
+    }
+  }
 
   return (
     <div className="panel-page">
@@ -85,6 +99,7 @@ export function FinancePage() {
                 <th>Reserva</th>
                 <th>Valor</th>
                 <th>Fonte</th>
+                <th>Repasse</th>
               </tr>
             </thead>
             <tbody>
@@ -94,6 +109,21 @@ export function FinancePage() {
                   <td>{e.reservationId}</td>
                   <td>{formatNightlyBrl(e.amountCents)}</td>
                   <td>{e.source === 'manual' ? 'Manual' : 'Mercado Pago'}</td>
+                  <td>
+                    {e.kind === 'owner_net' && isAdmin ? (
+                      <button
+                        type="button"
+                        className="button button--ghost"
+                        onClick={() => void togglePayout(e)}
+                      >
+                        {e.payoutMarked ? 'Marcado pago' : 'Marcar pago'}
+                      </button>
+                    ) : e.payoutMarked ? (
+                      'Pago'
+                    ) : (
+                      'Pendente'
+                    )}
+                  </td>
                 </tr>
               ))}
             </tbody>

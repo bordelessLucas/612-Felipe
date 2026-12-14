@@ -33,6 +33,7 @@ export {
 export {
   calculateStayNights,
   calculateStayPricing,
+  addCalendarDays,
   todayDateSaoPaulo,
   type StayPricing,
 } from './pricing/stay'

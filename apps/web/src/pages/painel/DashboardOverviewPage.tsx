@@ -2,22 +2,29 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 
 import { useAuth } from '@/features/auth/AuthProvider'
-import { loadDashboardStats, type DashboardStats } from '@/features/dashboard/queries'
+import {
+  loadDashboardStats,
+  loadOwnerDashboardStats,
+  type DashboardStats,
+} from '@/features/dashboard/queries'
 import { formatNightlyBrl } from '@/features/properties/labels'
 import { formatFirebaseError } from '@/lib/firebase/errors'
 
 export function DashboardOverviewPage() {
-  const { role } = useAuth()
+  const { user, role } = useAuth()
   const isAdmin = role === 'admin'
   const [stats, setStats] = useState<DashboardStats | null>(null)
   const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
-    if (!isAdmin) return
     let active = true
     void (async () => {
       try {
-        const data = await loadDashboardStats()
+        const data = isAdmin
+          ? await loadDashboardStats()
+          : user?.uid
+            ? await loadOwnerDashboardStats(user.uid)
+            : null
         if (active) setStats(data)
       } catch (err) {
         if (active) setError(formatFirebaseError(err, 'KPIs indisponíveis.'))
@@ -26,7 +33,7 @@ export function DashboardOverviewPage() {
     return () => {
       active = false
     }
-  }, [isAdmin])
+  }, [isAdmin, user?.uid])
 
   return (
     <div className="panel-page">
@@ -50,28 +57,28 @@ export function DashboardOverviewPage() {
         <div className="panel-kpi">
           <span className="panel-kpi__label">Check-outs hoje</span>
           <strong className="panel-kpi__value">
-            {isAdmin && stats ? stats.checkoutsToday : '—'}
+            {stats ? stats.checkoutsToday : '—'}
           </strong>
           <span className="panel-kpi__hint">Turnover</span>
         </div>
         <div className="panel-kpi">
           <span className="panel-kpi__label">Limpezas pendentes</span>
           <strong className="panel-kpi__value">
-            {isAdmin && stats ? stats.openCleaningOrders : '—'}
+            {stats ? stats.openCleaningOrders : '—'}
           </strong>
           <span className="panel-kpi__hint">Operação</span>
         </div>
         <div className="panel-kpi">
           <span className="panel-kpi__label">Próximos check-ins (7 dias)</span>
           <strong className="panel-kpi__value">
-            {isAdmin && stats ? stats.checkinsNext7Days : '—'}
+            {stats ? stats.checkinsNext7Days : '—'}
           </strong>
           <span className="panel-kpi__hint">Agenda</span>
         </div>
         <div className="panel-kpi">
           <span className="panel-kpi__label">Líquido owners (ledger)</span>
           <strong className="panel-kpi__value">
-            {isAdmin && stats ? formatNightlyBrl(stats.ownerNetCents) : '—'}
+            {stats ? formatNightlyBrl(stats.ownerNetCents) : '—'}
           </strong>
           <span className="panel-kpi__hint">Financeiro demo</span>
         </div>

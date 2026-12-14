@@ -779,6 +779,40 @@ code {
   font-weight: 600;
 }
 
+.panel-back {
+  display: inline-block;
+  margin-bottom: 8px;
+  font-size: 0.875rem;
+  color: var(--matsu-text-secondary);
+  text-decoration: none;
+}
+
+.panel-back:hover {
+  color: var(--matsu-action-primary);
+}
+
+.panel-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 var(--space-4);
+}
+
+.panel-filters button {
+  border: 1px solid var(--matsu-border-default);
+  background: #fff;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 0.8125rem;
+  cursor: pointer;
+}
+
+.panel-filters button.is-active {
+  background: var(--matsu-action-primary);
+  color: #fff;
+  border-color: var(--matsu-action-primary);
+}
+
 .panel-eyebrow {
   margin: 0 0 4px;
   font-size: 0.8125rem;

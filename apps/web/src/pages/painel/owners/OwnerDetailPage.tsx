@@ -117,6 +117,14 @@ export function OwnerDetailPage() {
               <dd>{owner.propertyCount ?? 0}</dd>
             </div>
             <div>
+              <dt>PIX / titular</dt>
+              <dd>
+                {owner.payoutAccount?.pixKey
+                  ? `${owner.payoutAccount.holderName ?? '—'} · ${owner.payoutAccount.pixKey}`
+                  : 'Não cadastrado (app proprietário)'}
+              </dd>
+            </div>
+            <div>
               <dt>UID</dt>
               <dd>
                 <code>{owner.id}</code>

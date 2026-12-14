@@ -53,6 +53,10 @@ service cloud.firestore {
       return hasRole('guest');
     }
 
+    function isPositiveInt(value) {
+      return (value is int || (value is float && value == int(value))) && value > 0;
+    }
+
     function ownsProperty(propertyId) {
       return exists(/databases/$(database)/documents/properties/$(propertyId))
         && get(/databases/$(database)/documents/properties/$(propertyId)).data.ownerId
@@ -135,8 +139,7 @@ service cloud.firestore {
         && validStatus()
         && request.resource.data.currency == 'BRL'
         && request.resource.data.createdBy == request.auth.uid
-        && request.resource.data.nightlyPriceCents is int
-        && request.resource.data.nightlyPriceCents > 0
+        && isPositiveInt(request.resource.data.nightlyPriceCents)
         && (
           isAdmin()
           || (
@@ -209,7 +212,9 @@ service cloud.firestore {
         && request.resource.data.guestId == request.auth.uid
         && request.resource.data.currency == 'BRL'
         && request.resource.data.status == 'pending_payment'
-        && request.resource.data.paymentMode == 'manual';
+        && request.resource.data.paymentMode == 'manual'
+        && isPositiveInt(request.resource.data.nightCount)
+        && isPositiveInt(request.resource.data.totalCents);
 
       allow update: if isAdmin()
         || (
@@ -227,7 +232,15 @@ service cloud.firestore {
         || (isOwnerRole() && ownsProperty(resource.data.propertyId))
         || (isOps() && resource.data.assignedOpsId == request.auth.uid);
 
-      allow create, update: if isAdmin();
+      allow create: if isAdmin();
+      allow update: if isAdmin()
+        || (
+          isOps()
+          && resource.data.assignedOpsId == request.auth.uid
+          && request.resource.data.assignedOpsId == resource.data.assignedOpsId
+          && request.resource.data.propertyId == resource.data.propertyId
+          && request.resource.data.reservationId == resource.data.reservationId
+        );
       allow delete: if isAdmin();
     }
 

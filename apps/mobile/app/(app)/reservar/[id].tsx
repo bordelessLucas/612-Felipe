@@ -2,7 +2,7 @@ import { router, useLocalSearchParams } from 'expo-router'
 import { useEffect, useMemo, useState } from 'react'
 import { ActivityIndicator, Pressable, Text, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
-import { calculateStayPricing } from '@matsu/shared'
+import { addCalendarDays, calculateStayPricing, todayDateSaoPaulo } from '@matsu/shared'
 
 import { BackButton } from '../../../src/components/ui/BackButton'
 import { Field } from '../../../src/components/ui/Field'
@@ -19,8 +19,8 @@ export default function ReserveScreen() {
   const { user } = useAuth()
   const [property, setProperty] = useState<CatalogProperty | null>(null)
   const [loading, setLoading] = useState(true)
-  const [checkIn, setCheckIn] = useState('')
-  const [checkOut, setCheckOut] = useState('')
+  const [checkIn, setCheckIn] = useState(() => addCalendarDays(todayDateSaoPaulo(), 1))
+  const [checkOut, setCheckOut] = useState(() => addCalendarDays(todayDateSaoPaulo(), 4))
   const [error, setError] = useState<string | null>(null)
   const [submitting, setSubmitting] = useState(false)
 

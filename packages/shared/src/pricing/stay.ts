@@ -35,6 +35,12 @@ export function calculateStayPricing(input: {
 }
 
 /** Today as YYYY-MM-DD in America/Sao_Paulo (approximate via offset). */
+export function addCalendarDays(isoDate: string, days: number): string {
+  const t = Date.parse(`${isoDate}T12:00:00`)
+  if (!Number.isFinite(t)) return isoDate
+  return new Date(t + days * 86_400_000).toISOString().slice(0, 10)
+}
+
 export function todayDateSaoPaulo(now = new Date()): string {
   const parts = new Intl.DateTimeFormat('en-CA', {
     timeZone: 'America/Sao_Paulo',

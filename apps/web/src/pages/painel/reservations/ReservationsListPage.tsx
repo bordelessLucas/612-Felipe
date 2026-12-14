@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { RESERVATION_STATUSES, type ReservationStatus } from '@matsu/shared'
 
 import { useAuth } from '@/features/auth/AuthProvider'
 import { formatNightlyBrl } from '@/features/properties/labels'
@@ -16,6 +17,7 @@ export function ReservationsListPage() {
   const [items, setItems] = useState<ReservationRecord[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
+  const [statusFilter, setStatusFilter] = useState<'all' | ReservationStatus>('all')
 
   useEffect(() => {
     let active = true
@@ -39,6 +41,11 @@ export function ReservationsListPage() {
     }
   }, [role, user?.uid])
 
+  const visible = useMemo(
+    () => (statusFilter === 'all' ? items : items.filter((r) => r.status === statusFilter)),
+    [items, statusFilter],
+  )
+
   return (
     <div className="panel-page">
       <header className="panel-page__header">
@@ -59,11 +66,31 @@ export function ReservationsListPage() {
 
       {loading ? <p className="panel-page__lead">Carregando…</p> : null}
 
-      {!loading && items.length === 0 ? (
-        <p className="panel-page__lead">Nenhuma reserva ainda.</p>
+      <div className="panel-filters" role="tablist" aria-label="Filtrar status">
+        <button
+          type="button"
+          className={statusFilter === 'all' ? 'is-active' : ''}
+          onClick={() => setStatusFilter('all')}
+        >
+          Todas
+        </button>
+        {RESERVATION_STATUSES.map((status) => (
+          <button
+            key={status}
+            type="button"
+            className={statusFilter === status ? 'is-active' : ''}
+            onClick={() => setStatusFilter(status)}
+          >
+            {reservationStatusLabel(status)}
+          </button>
+        ))}
+      </div>
+
+      {!loading && visible.length === 0 ? (
+        <p className="panel-page__lead">Nenhuma reserva neste filtro.</p>
       ) : null}
 
-      {!loading && items.length > 0 ? (
+      {!loading && visible.length > 0 ? (
         <div className="panel-table-wrap">
           <table className="panel-table">
             <thead>
@@ -76,7 +103,7 @@ export function ReservationsListPage() {
               </tr>
             </thead>
             <tbody>
-              {items.map((r) => (
+              {visible.map((r) => (
                 <tr key={r.id}>
                   <td>{r.propertyTitle ?? r.propertyId}</td>
                   <td>

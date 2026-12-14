@@ -61,7 +61,7 @@ export async function createOwnerProperty(
     hsEligible: input.hsEligible,
     city: input.city.trim(),
     neighborhood: input.neighborhood.trim() || null,
-    nightlyPriceCents: input.nightlyPriceCents,
+    nightlyPriceCents: Math.round(input.nightlyPriceCents),
     currency: 'BRL',
     capacity: input.capacity,
     photos: input.photoUrl.trim() ? [{ url: input.photoUrl.trim(), alt: input.title }] : [],

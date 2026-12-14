@@ -6,6 +6,11 @@ export type OwnerRecord = {
   notes: string | null
   active: boolean
   propertyCount?: number
+  payoutAccount: {
+    holderName: string | null
+    taxId: string | null
+    pixKey: string | null
+  } | null
   createdAt: unknown
   updatedAt?: unknown
 }

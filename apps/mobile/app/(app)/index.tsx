@@ -68,9 +68,17 @@ export default function CatalogHomeScreen() {
             </Text>
             <View className="mt-4 rounded-xl border border-slate-200 bg-white px-4 py-3">
               <Text className="text-sm text-matsu-muted">
-                Busca por datas em breve. Por enquanto explore os imóveis disponíveis.
+                Escolha um imóvel, as datas e solicite a reserva. Pagamento automático (Mercado Pago)
+                entra após o plano Firebase Blaze. Se a lista for demonstrativa, os dados vêm do
+                catálogo Matsu de exemplo.
               </Text>
             </View>
+            <Pressable
+              className="mt-3 py-1"
+              onPress={() => router.push('/perfil' as import('expo-router').Href)}
+            >
+              <Text className="text-sm font-medium text-matsu-secondary">Meu perfil</Text>
+            </Pressable>
           </View>
         }
         ListEmptyComponent={

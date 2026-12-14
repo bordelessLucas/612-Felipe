@@ -2,9 +2,9 @@ import { collection, getDocs, query, where } from 'firebase/firestore'
 import { todayDateSaoPaulo } from '@matsu/shared'
 
 import { getFirebaseFirestore } from '@/lib/firebase/client'
-import { listLedgerEntries, sumLedgerByKind } from '@/features/ledger/api'
+import { listLedgerEntries, listLedgerForOwner, sumLedgerByKind } from '@/features/ledger/api'
 import { listOpenServiceOrders } from '@/features/service-orders/api'
-import { listReservationsForAdmin } from '@/features/reservations/api'
+import { listReservationsForAdmin, listReservationsForOwner } from '@/features/reservations/api'
 
 export type DashboardStats = {
   checkoutsToday: number
@@ -60,5 +60,30 @@ export async function loadDashboardStats(): Promise<DashboardStats> {
     ownerNetCents: sumLedgerByKind(ledger, 'owner_net'),
     pendingProperties: pendingPropsSnap.size,
     pendingPaymentReservations,
+  }
+}
+
+export async function loadOwnerDashboardStats(ownerId: string): Promise<DashboardStats> {
+  const today = todayDateSaoPaulo()
+  const weekEnd = addDays(today, 7)
+  const [reservations, ledger] = await Promise.all([
+    listReservationsForOwner(ownerId),
+    listLedgerForOwner(ownerId),
+  ])
+  const checkoutStatuses = new Set(['confirmed', 'checked_in'])
+  return {
+    checkoutsToday: reservations.filter(
+      (r) => r.checkOut === today && checkoutStatuses.has(r.status),
+    ).length,
+    checkinsNext7Days: reservations.filter(
+      (r) =>
+        r.checkIn >= today &&
+        r.checkIn <= weekEnd &&
+        ['confirmed', 'checked_in'].includes(r.status),
+    ).length,
+    openCleaningOrders: 0,
+    ownerNetCents: sumLedgerByKind(ledger, 'owner_net'),
+    pendingProperties: 0,
+    pendingPaymentReservations: reservations.filter((r) => r.status === 'pending_payment').length,
   }
 }

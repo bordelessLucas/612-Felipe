@@ -23,6 +23,28 @@ const mockRepository: CatalogRepository = {
   },
 }
 
-/** Firestore by default; set `EXPO_PUBLIC_CATALOG_SOURCE=mock` for offline demo. */
+const hybridRepository: CatalogRepository = {
+  async listPublished(): Promise<CatalogProperty[]> {
+    try {
+      const live = await firestoreCatalogRepository.listPublished()
+      if (live.length > 0) return live
+    } catch {
+      /* demo: catálogo mock se Firestore vazio ou rules ainda não publicadas */
+    }
+    return mockRepository.listPublished()
+  },
+
+  async getById(id: string): Promise<CatalogProperty | null> {
+    try {
+      const live = await firestoreCatalogRepository.getById(id)
+      if (live) return live
+    } catch {
+      /* fallback mock */
+    }
+    return mockRepository.getById(id)
+  },
+}
+
+/** Firestore first; mock if empty/error. Force mock with `EXPO_PUBLIC_CATALOG_SOURCE=mock`. */
 export const catalogRepository: CatalogRepository =
-  catalogSource === 'mock' ? mockRepository : firestoreCatalogRepository
+  catalogSource === 'mock' ? mockRepository : hybridRepository

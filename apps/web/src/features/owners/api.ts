@@ -34,6 +34,14 @@ function mapOwner(id: string, data: DocumentData): OwnerRecord {
     phone: asString(data.phone) || null,
     notes: asString(data.notes) || null,
     active: data.active === undefined ? true : asBool(data.active, true),
+    payoutAccount:
+      data.payoutAccount && typeof data.payoutAccount === 'object'
+        ? {
+            holderName: asString((data.payoutAccount as { holderName?: unknown }).holderName) || null,
+            taxId: asString((data.payoutAccount as { taxId?: unknown }).taxId) || null,
+            pixKey: asString((data.payoutAccount as { pixKey?: unknown }).pixKey) || null,
+          }
+        : null,
     createdAt: data.createdAt ?? null,
     updatedAt: data.updatedAt,
   }
